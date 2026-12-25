@@ -18,6 +18,40 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { background: var(--bg); color: var(--dark); line-height: 1.6; padding-bottom: 40px; }
 
+        /* Suuraa buufachuu (Download) fi tuquu dhorkuuf */
+        img {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            pointer-events: none;
+        }
+
+        /* Privacy Welcome Banner (3 Languages) */
+        .privacy-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 15px;
+        }
+        .privacy-box {
+            background: white;
+            max-width: 420px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .privacy-box h2 { color: var(--primary); margin-bottom: 12px; font-size: 1.3rem; }
+        .privacy-box p { margin-bottom: 8px; font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+
         header {
             background: var(--primary);
             color: white;
@@ -34,24 +68,24 @@
             background: rgba(255,255,255,0.15);
             color: white;
             border: 1px solid rgba(255,255,255,0.4);
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 20px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
         .lang-switch button.active { background: var(--accent-gold); color: var(--dark); border-color: var(--accent-gold); }
 
-        nav { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        nav { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
         nav button {
             background: rgba(255,255,255,0.12);
             color: white;
             border: none;
-            padding: 7px 14px;
+            padding: 6px 11px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
         }
         nav button.active-tab { background: white; color: var(--primary); }
 
@@ -62,39 +96,39 @@
         .hero {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 35px 25px;
+            padding: 32px 22px;
             border-radius: 16px;
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             border-bottom: 4px solid var(--accent-gold);
         }
-        .hero h1 { font-size: 1.7rem; margin-bottom: 12px; line-height: 1.3; }
-        .hero p { font-size: 1rem; opacity: 0.92; margin-bottom: 20px; }
+        .hero h1 { font-size: 1.6rem; margin-bottom: 10px; line-height: 1.3; }
+        .hero p { font-size: 0.96rem; opacity: 0.92; margin-bottom: 18px; }
         .btn-gold {
             background: var(--accent-gold);
             color: var(--dark);
             border: none;
-            padding: 12px 26px;
+            padding: 12px 24px;
             border-radius: 25px;
             font-weight: 700;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .card {
             background: var(--card);
             border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
             box-shadow: 0 4px 15px rgba(136,14,79,0.06);
             border: 1px solid var(--border);
         }
-        .card h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.3rem; }
-        .form-group { margin-bottom: 14px; }
-        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
+        .card h2 { color: var(--primary); margin-bottom: 14px; font-size: 1.25rem; }
+        .form-group { margin-bottom: 13px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
         input, select, textarea {
             width: 100%;
-            padding: 11px;
+            padding: 10px;
             border: 1px solid #d5c5cb;
             border-radius: 8px;
             font-size: 0.95rem;
@@ -105,12 +139,12 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 13px;
+            padding: 12px;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.96rem;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 8px;
+            margin-top: 6px;
         }
         .btn-tg {
             display: inline-block;
@@ -119,10 +153,19 @@
             text-decoration: none;
             background: #0088cc;
             color: white;
-            padding: 12px;
+            padding: 11px;
             border-radius: 10px;
             font-weight: 700;
             margin-top: 10px;
+        }
+        .btn-danger {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
         }
 
         .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
@@ -134,7 +177,7 @@
             border-top: 3px solid var(--accent-gold);
         }
         .profile-card h3 { color: var(--primary); margin-bottom: 4px; }
-        .profile-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+        .profile-meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; }
         .badge {
             display: inline-block;
             background: #fce4ec;
@@ -145,29 +188,20 @@
             font-weight: 600;
         }
 
-        /* Photo Lock Box */
-        .photo-lock {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin: 10px 0;
-        }
+        .photo-lock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
         .photo-box {
             background: #f3e5ec;
             border: 1px dashed var(--primary);
             border-radius: 8px;
-            padding: 14px 8px;
+            padding: 12px 6px;
             text-align: center;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--primary);
             font-weight: 600;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        .preview-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 8px;
-        }
+        .preview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
         .preview-img {
             width: 100%;
             height: 110px;
@@ -178,41 +212,48 @@
         }
 
         .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
-        .plan-card {
-            background: white;
-            border: 2px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            text-align: center;
-        }
+        .plan-card { background: white; border: 2px solid var(--border); border-radius: 14px; padding: 20px; text-align: center; }
         .plan-card.vip { border-color: var(--accent-gold); background: #fffdf5; }
         .price { font-size: 1.8rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
-        .plan-card ul { list-style: none; text-align: left; margin: 15px 0; font-size: 0.92rem; }
+        .plan-card ul { list-style: none; text-align: left; margin: 15px 0; font-size: 0.9rem; }
         .plan-card ul li { margin-bottom: 6px; }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
+
+<!-- 100% Privacy Welcome Modal (3 Languages) -->
+<div class="privacy-modal" id="privacyModal">
+    <div class="privacy-box">
+        <h2>🔒 100% Iccitii / ምስጢር / Privacy</h2>
+        <p>🟢 Afaan Oromoo: Iccitii fi odeeffannoo keessan 100% ni eegna.</p>
+        <p>🟡 አማርኛ: ምስጢርዎን እና መረጃዎን 100% እንጠብቃለን።</p>
+        <p>🔵 English: We protect your privacy and information 100%.</p>
+        <button class="btn-primary" style="margin-top:14px;" onclick="closePrivacy()">Tole / እሺ / OK</button>
+    </div>
+</div>
 
 <header>
     <div class="header-top">
-        <div class="brand">
-            ❤️ Gaa'ilaa / <span>ትዳር</span>
-        </div>
+        <div class="brand">❤️ Gaa'ilaa / <span>ትዳር</span></div>
         <div class="lang-switch">
-            <button id="btnOm" class="active" onclick="setLang('om')">Afaan Oromoo</button>
+            <button id="btnOm" class="active" onclick="setLang('om')">Oromoo</button>
             <button id="btnAm" onclick="setLang('am')">አማርኛ</button>
+            <button id="btnEn" onclick="setLang('en')">English</button>
         </div>
     </div>
     <nav>
         <button class="active-tab" onclick="showTab('home', this)" id="navHome">Kaadhimamtoota</button>
         <button onclick="showTab('register', this)" id="navReg">Galmaa'i</button>
-        <button onclick="showTab('plans', this)" id="navPlans">Kaffaltii (Plans)</button>
-        <button onclick="showTab('safety', this)" id="navSafety">Nageenyaa & Seera</button>
+        <button onclick="showTab('plans', this)" id="navPlans">Kaffaltii</button>
+        <button onclick="showTab('feedback', this)" id="navFeed">Yaada</button>
+        <button onclick="showTab('safety', this)" id="navSafety">Nageenyaa</button>
+        <button onclick="showTab('admin', this)" id="navAdmin">Admin 🔒</button>
     </nav>
 </header>
 
 <div class="container">
 
+    <!-- 1. Home & Profiles -->
     <div id="home" class="tab-section active">
         <div class="hero">
             <h1 id="heroTitle">Hiriyyaa jireenyaa keetii haala amansiisaa fi kabaja qabuun argadhu.</h1>
@@ -225,8 +266,8 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <select id="filterGender" onchange="renderProfiles()">
                     <option value="all" id="optAllG">Hunda (Saala)</option>
-                    <option value="Dhiira">Dhiira / ወንድ</option>
-                    <option value="Dubartii">Dubartii / ሴት</option>
+                    <option value="Dhiira">Dhiira / ወንድ / Male</option>
+                    <option value="Dubartii">Dubartii / ሴት / Female</option>
                 </select>
                 <input type="text" id="filterCity" placeholder="Magaalaa..." oninput="renderProfiles()">
             </div>
@@ -235,6 +276,7 @@
         <div class="profile-grid" id="profilesContainer"></div>
     </div>
 
+    <!-- 2. Register -->
     <div id="register" class="tab-section">
         <div class="card">
             <h2 id="regTitle">Unka Galmee Gaa'elaa</h2>
@@ -247,8 +289,8 @@
                     <div class="form-group">
                         <label id="lblGender">Saala</label>
                         <select id="uGender" required>
-                            <option value="Dubartii">Dubartii / ሴት</option>
-                            <option value="Dhiira">Dhiira / ወንድ</option>
+                            <option value="Dubartii">Dubartii / ሴት / Female</option>
+                            <option value="Dhiira">Dhiira / ወንድ / Male</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -270,8 +312,6 @@
                     <label id="lblJob">Hojii fi Barumsa</label>
                     <input type="text" id="uJob" required placeholder="Fkn: Barsiisaa, Daldalaa">
                 </div>
-
-                <!-- Suuraa Gurdi fi Suuraa Guutuu -->
                 <div class="form-group">
                     <label id="lblPhotoShort">📸 Suuraa Gurdi / Fuulaa (Passport Photo)</label>
                     <input type="file" id="uPhotoShort" accept="image/*" required onchange="previewFile(this, 'prevShort')">
@@ -281,11 +321,10 @@
                     <input type="file" id="uPhotoFull" accept="image/*" required onchange="previewFile(this, 'prevFull')">
                 </div>
                 <div class="preview-row">
-                    <img id="prevShort" class="preview-img" alt="Suuraa Gurdi">
-                    <img id="prevFull" class="preview-img" alt="Suuraa Guutuu">
+                    <img id="prevShort" class="preview-img" alt="Short Photo" oncontextmenu="return false;" draggable="false">
+                    <img id="prevFull" class="preview-img" alt="Full Photo" oncontextmenu="return false;" draggable="false">
                 </div>
-
-                <div class="form-group" style="margin-top:12px;">
+                <div class="form-group" style="margin-top:10px;">
                     <label id="lblBio">Waa'ee kee fi wanta hiriyyaa irraa barbaaddu</label>
                     <textarea id="uBio" rows="3" required></textarea>
                 </div>
@@ -294,6 +333,7 @@
         </div>
     </div>
 
+    <!-- 3. Plans -->
     <div id="plans" class="tab-section">
         <div class="plan-grid">
             <div class="plan-card">
@@ -301,9 +341,8 @@
                 <div class="price">0 ETB</div>
                 <ul>
                     <li id="freeL1">✅ Galmaa'uu fi odeeffannoo kaa'uu</li>
-                    <li id="freeL2">✅ Maqaa fi magaalaa kaadhimamtootaa ilaaluu</li>
-                    <li id="freeL3">❌ Suuraa (Photo) ilaaluu fi filachuu</li>
-                    <li id="freeL4">❌ Bilbila / Ergaa (Chat) arguu</li>
+                    <li id="freeL2">✅ Maqaa fi magaalaa ilaaluu</li>
+                    <li id="freeL3">❌ Suuraa Telegram irraa ilaaluu</li>
                 </ul>
                 <button class="btn-primary" style="background:#888;" id="freePlanBtn" onclick="showTab('register', document.getElementById('navReg'))">Bilisaan Galmaa'i</button>
             </div>
@@ -312,28 +351,64 @@
                 <div class="price">300 ETB</div>
                 <ul>
                     <li id="vipL1">✅ Hunda kan bilisaa keessa jiru</li>
-                    <li id="vipL2">✅ Suuraa gurdi fi guutuu ilaaluu & filachuu</li>
+                    <li id="vipL2">✅ Suuraa gurdi fi guutuu Telegram irraa ilaaluu</li>
                     <li id="vipL3">✅ Bilbila fi ergaa (Chat) daangaa malee</li>
-                    <li id="vipL4">✅ Eenyutu akka si ilaale arguu</li>
                 </ul>
                 <button class="btn-gold" style="width:100%;" id="vipPlanBtn" onclick="payTelebirr()">Telebirr'n Kaffali (300 ETB)</button>
             </div>
         </div>
-        <div class="card" style="margin-top:15px;" id="payBox">
+        <div class="card" style="margin-top:15px;">
             <h2 id="payBoxTitle">Akkaataa Kaffaltii (Telebirr)</h2>
-            <p id="payBoxDesc">Suuraa kaadhimamtootaa ilaaluu fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram keenya irratti nuuf ergaa.</p>
-            <a class="btn-tg" id="tgBtn" href="https://t.me/+251713631074" target="_blank">✈️ Telegram irratti nu qunnami (+251713631074)</a>
+            <p id="payBoxDesc">Suuraa karaa Telegram ilaaluuf fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram irratti nuuf ergaa.</p>
+            <a class="btn-tg" id="tgBtn" href="https://t.me/+251713631074" target="_blank">✈️ Suuraa Telegram irraa ilaali (+251713631074)</a>
         </div>
     </div>
 
+    <!-- 4. Feedback / Yaada -->
+    <div id="feedback" class="tab-section">
+        <div class="card">
+            <h2 id="feedTitle">Yaada / Komii / Gaaffii Keessan Barreessaa</h2>
+            <form onsubmit="sendFeedback(event)">
+                <div class="form-group">
+                    <label id="lblFeedName">Maqaa (Dirqama miti)</label>
+                    <input type="text" id="fName" placeholder="Maqaa kee...">
+                </div>
+                <div class="form-group">
+                    <label id="lblFeedMsg">Yaada Kee</label>
+                    <textarea id="fMsg" rows="4" required placeholder="Yaada kee asitti barreessi..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" id="btnSendFeed">Yaada Gara Telegram Ergi</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Safety -->
     <div id="safety" class="tab-section">
         <div class="card">
-            <h2 id="safetyTitle">Nageenyaa fi Seera (Privacy & Safety)</h2>
+            <h2 id="safetyTitle">Nageenyaa fi Seera (100% Privacy)</h2>
             <ul style="margin-left: 20px; line-height: 1.9;">
-                <li id="safeL1">Suuraan fi lakkoofsi bilbilaa keessan hayyama keessaniin ala nama biraatiif hin kennamu.</li>
+                <li id="safeL1">Iccitii fi odeeffannoon keessan 100% ni eegama.</li>
                 <li id="safeL2">Namoonni umriin isaanii waggaa 18 gadi ta'e galmaa'uu hin danda'an.</li>
-                <li id="safeL3">Suuraa kaadhimamtootaa ilaaluu fi filachuu kan danda'an namoota kaffaltii (300 ETB) raawwatan qofa dha.</li>
+                <li id="safeL3">Suuraa karaa Telegram ilaaluu kan danda'an namoota kaffaltii 300 ETB raawwatan qofa dha (buufachuun hin danda'amu).</li>
             </ul>
+        </div>
+    </div>
+
+    <!-- 6. Admin Control Panel -->
+    <div id="admin" class="tab-section">
+        <div class="card" id="adminLoginBox">
+            <h2>🔒 Admin Panel (Bakka To'annoo)</h2>
+            <div class="form-group">
+                <label>Password galchi (Default: 1234)</label>
+                <input type="password" id="adminPass" placeholder="****">
+            </div>
+            <button class="btn-primary" onclick="loginAdmin()">Seeni (Login)</button>
+        </div>
+        <div class="card" id="adminDashboard" style="display:none;">
+            <h2>⚙️ To'annoo Marsariitii (Dashboard)</h2>
+            <p style="margin-bottom:12px;">Waliigala kaadhimamtootaa: <strong id="adminCount">0</strong></p>
+            <div id="adminList"></div>
+            <button class="btn-danger" style="margin-top:15px;" onclick="logoutAdmin()">Ba'i (Logout)</button>
         </div>
     </div>
 
@@ -341,79 +416,83 @@
 
 <script>
     const ADMIN_TG = "251713631074";
+    const ADMIN_PASSWORD = "1234"; // Password kana jijjiiruu dandeessa
 
     const texts = {
         om: {
-            navHome: "Kaadhimamtoota", navReg: "Galmaa'i", navPlans: "Kaffaltii (Plans)", navSafety: "Nageenyaa & Seera",
+            navHome: "Kaadhimamtoota", navReg: "Galmaa'i", navPlans: "Kaffaltii", navFeed: "Yaada", navSafety: "Nageenyaa",
             heroTitle: "Hiriyyaa jireenyaa keetii haala amansiisaa fi kabaja qabuun argadhu.",
             heroSub: "Galmaa'i, suuraa gurdiifi guutuu kee qopheessi, namoota kaayyoo gaa'elaa qaban waliin wal-bari.",
             heroBtn: "Amma Galmaa'i (Bilisa)", filterTitle: "Filannoo Barbaachaa (Filter)", optAllG: "Hunda (Saala)",
             cityPlaceholder: "Magaalaa...",
-            photoShortLock: "🔒 Suuraa Gurdi\n(VIP 300 ETB)",
-            photoFullLock: "🔒 Suuraa Guutuu\n(VIP 300 ETB)",
-            connectBtn: "Suuraa Ilaali & Filadhu (VIP 300 ETB)",
+            photoShortLock: "🔒 Suuraa Gurdi\n(Telegram VIP 300)",
+            photoFullLock: "🔒 Suuraa Guutuu\n(Telegram VIP 300)",
+            connectBtn: "Suuraa Telegram irraa ilaali (300 ETB)",
             regTitle: "Unka Galmee Gaa'elaa", lblName: "Maqaa Guutuu", lblGender: "Saala", lblAge: "Umrii",
             lblCity: "Magaalaa", lblPhone: "Bilbila (Iccitiin eegama)", lblJob: "Hojii fi Barumsa",
-            lblPhotoShort: "📸 Suuraa Gurdi / Fuulaa (Passport Photo)",
-            lblPhotoFull: "🧍 Suuraa Guutuu (Full Body Photo)",
+            lblPhotoShort: "📸 Suuraa Gurdi / Fuulaa (Passport Photo)", lblPhotoFull: "🧍 Suuraa Guutuu (Full Body Photo)",
             lblBio: "Waa'ee kee fi wanta hiriyyaa irraa barbaaddu", btnSaveUser: "Galmee Fixi & Telegram'n Ergi",
-            freePlanTitle: "Bilisa (Free)",
-            freeL1: "✅ Galmaa'uu fi odeeffannoo kaa'uu",
-            freeL2: "✅ Maqaa fi magaalaa kaadhimamtootaa ilaaluu",
-            freeL3: "❌ Suuraa (Photo) ilaaluu fi filachuu",
-            freeL4: "❌ Bilbila / Ergaa (Chat) arguu",
-            freePlanBtn: "Bilisaan Galmaa'i",
-            vipPlanTitle: "👑 VIP (Ji'a 1)",
-            vipL1: "✅ Hunda kan bilisaa keessa jiru",
-            vipL2: "✅ Suuraa gurdi fi guutuu ilaaluu & filachuu",
-            vipL3: "✅ Bilbila fi ergaa (Chat) daangaa malee",
-            vipL4: "✅ Eenyutu akka si ilaale arguu",
-            vipPlanBtn: "Telebirr'n Kaffali (300 ETB)",
+            freePlanTitle: "Bilisa (Free)", freeL1: "✅ Galmaa'uu fi odeeffannoo kaa'uu", freeL2: "✅ Maqaa fi magaalaa ilaaluu", freeL3: "❌ Suuraa Telegram irraa ilaaluu",
+            freePlanBtn: "Bilisaan Galmaa'i", vipPlanTitle: "👑 VIP (Ji'a 1)", vipL1: "✅ Hunda kan bilisaa keessa jiru", vipL2: "✅ Suuraa gurdi fi guutuu Telegram irraa ilaaluu",
+            vipL3: "✅ Bilbila fi ergaa (Chat) daangaa malee", vipPlanBtn: "Telebirr'n Kaffali (300 ETB)",
             payBoxTitle: "Akkaataa Kaffaltii (Telebirr)",
-            payBoxDesc: "Suuraa kaadhimamtootaa ilaaluu fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram keenya irratti nuuf ergaa.",
-            tgBtn: "✈️ Telegram irratti nu qunnami (+251713631074)",
-            safetyTitle: "Nageenyaa fi Seera (Privacy & Safety)",
-            safeL1: "Suuraan fi lakkoofsi bilbilaa keessan hayyama keessaniin ala nama biraatiif hin kennamu.",
-            safeL2: "Namoonni umriin isaanii waggaa 18 gadi ta'e galmaa'uu hin danda'an.",
-            safeL3: "Suuraa kaadhimamtootaa ilaaluu fi filachuu kan danda'an namoota kaffaltii (300 ETB) raawwatan qofa dha.",
-            savedMsg: "Galmeen kee milkiin kuufameera! Amma Telegram irratti siif banama. Maaloo suuraa gurdiifi suuraa guutuu kee Telegram irratti walitti aansii nuuf ergi.",
-            vipAlert: "Suuraa (Photo) ilaaluu fi filachuu kan danda'an yoo kaffaltii 300 ETB karaa Telebirr (0988267151) kaffalan qofa dha. Amma Telegram (+251713631074) irratti siif banama."
+            payBoxDesc: "Suuraa karaa Telegram ilaaluuf fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram irratti nuuf ergaa.",
+            tgBtn: "✈️ Suuraa Telegram irraa ilaali (+251713631074)",
+            feedTitle: "Yaada / Komii / Gaaffii Keessan Barreessaa", lblFeedName: "Maqaa (Dirqama miti)", lblFeedMsg: "Yaada Kee", btnSendFeed: "Yaada Gara Telegram Ergi",
+            safetyTitle: "Nageenyaa fi Seera (100% Privacy)", safeL1: "Iccitii fi odeeffannoon keessan 100% ni eegama.", safeL2: "Namoonni umriin isaanii waggaa 18 gadi ta'e galmaa'uu hin danda'an.",
+            safeL3: "Suuraa karaa Telegram ilaaluu kan danda'an namoota kaffaltii 300 ETB raawwatan qofa dha (buufachuun hin danda'amu).",
+            savedMsg: "Galmeen kee milkiin kuufameera! Amma Telegram irratti siif banama. Maaloo suuraa gurdiifi suuraa guutuu kee nuuf ergi.",
+            vipAlert: "Suuraa Telegram irraa ilaaluu kan danda'an yoo 300 ETB karaa Telebirr (0988267151) kaffalan qofa dha."
         },
         am: {
-            navHome: "እጩዎች", navReg: "ይመዝገቡ", navPlans: "ክፍያ (Plans)", navSafety: "ደህንነት እና ህግ",
+            navHome: "እጩዎች", navReg: "ይመዝገቡ", navPlans: "ክፍያ", navFeed: "አስተያየት", navSafety: "ደህንነት",
             heroTitle: "የትዳር አጋርዎን በታማኝነት እና በክብር ያግኙ።",
             heroSub: "ይመዝገቡ፣ የጉርድና ሙሉ ፎቶዎን ያዘጋጁ፣ ለትዳር ዝግጁ ከሆኑ ሰዎች ጋር ይተዋወቁ።",
             heroBtn: "አሁኑኑ ይመዝገቡ (ነጻ)", filterTitle: "የፍለጋ ማጣሪያ", optAllG: "ሁሉም (ጾታ)",
             cityPlaceholder: "ከተማ...",
-            photoShortLock: "🔒 ጉርድ ፎቶ\n(VIP 300 ETB)",
-            photoFullLock: "🔒 ሙሉ ፎቶ\n(VIP 300 ETB)",
-            connectBtn: "ፎቶ ይመልከቱ & ይምረጡ (VIP 300 ETB)",
+            photoShortLock: "🔒 ጉርድ ፎቶ\n(Telegram VIP 300)",
+            photoFullLock: "🔒 ሙሉ ፎቶ\n(Telegram VIP 300)",
+            connectBtn: "ፎቶ በTelegram ይመልከቱ (300 ETB)",
             regTitle: "የትዳር ምዝገባ ቅጽ", lblName: "ሙሉ ስም", lblGender: "ጾታ", lblAge: "ዕድሜ",
             lblCity: "ከተማ", lblPhone: "ስልክ ቁጥር (ምስጢሩ የተጠበቀ)", lblJob: "ሥራ እና ትምህርት",
-            lblPhotoShort: "📸 ጉርድ ፎቶ (Passport Photo)",
-            lblPhotoFull: "🧍 ሙሉ ፎቶ (Full Body Photo)",
+            lblPhotoShort: "📸 ጉርድ ፎቶ (Passport Photo)", lblPhotoFull: "🧍 ሙሉ ፎቶ (Full Body Photo)",
             lblBio: "ስለራስዎ እና ከትዳር አጋርዎ የሚፈልጉትን ይግለጹ", btnSaveUser: "ምዝገባውን ጨርስ & በTelegram ላክ",
-            freePlanTitle: "ነጻ (Free)",
-            freeL1: "✅ መመዝገብ እና መረጃ ማስገባት",
-            freeL2: "✅ የእጩዎችን ስም እና ከተማ መመልከት",
-            freeL3: "❌ ፎቶ ማየት እና መምረጥ",
-            freeL4: "❌ ስልክ ቁጥር / መልዕክት (Chat) ማየት",
-            freePlanBtn: "በነጻ ይመዝገቡ",
-            vipPlanTitle: "👑 VIP (ለ1 ወር)",
-            vipL1: "✅ በነጻው ውስጥ ያሉት ሁሉም",
-            vipL2: "✅ ጉርድና ሙሉ ፎቶ ማየት እና መምረጥ",
-            vipL3: "✅ ያልተገደበ ስልክ እና መልዕክት (Chat)",
-            vipL4: "✅ ማን እንዳየዎት ማወቅ",
-            vipPlanBtn: "በTelebirr ይክፈሉ (300 ETB)",
+            freePlanTitle: "ነጻ (Free)", freeL1: "✅ መመዝገብ እና መረጃ ማስገባት", freeL2: "✅ ስም እና ከተማ መመልከት", freeL3: "❌ ፎቶ በTelegram ማየት",
+            freePlanBtn: "በነጻ ይመዝገቡ", vipPlanTitle: "👑 VIP (ለ1 ወር)", vipL1: "✅ በነጻው ውስጥ ያሉት ሁሉም", vipL2: "✅ ጉርድና ሙሉ ፎቶ በTelegram ማየት",
+            vipL3: "✅ ያልተገደበ ስልክ እና መልዕክት (Chat)", vipPlanBtn: "በTelebirr ይክፈሉ (300 ETB)",
             payBoxTitle: "የክፍያ መንገድ (Telebirr)",
-            payBoxDesc: "የእጩዎችን ፎቶ ለማየት እና ለመምረጥ በ <strong>Telebirr: 0988267151</strong> ላይ <strong>300 ETB</strong> ይላኩና የማረጋገጫ መልዕክቱን (Transaction ID) በTelegram ይላኩልን።",
-            tgBtn: "✈️ በTelegram ያግኙን (+251713631074)",
-            safetyTitle: "ደህንነት እና ህግ (Privacy & Safety)",
-            safeL1: "የእርስዎ ፎቶ እና ስልክ ቁጥር ያለ እርስዎ ፈቃድ ለሌላ ሰው አይሰጥም።",
-            safeL2: "ዕድሜያቸው ከ18 ዓመት በታች የሆኑ ሰዎች መመዝገብ አይችሉም።",
-            safeL3: "ፎቶ ማየት እና መምረጥ የሚችሉት የ300 ETB ክፍያ የፈጸሙ ብቻ ናቸው።",
-            savedMsg: "ምዝገባዎ በተሳካ ሁኔታ ተቀምጧል! አሁን በTelegram ይከፈታል። እባክዎ ጉርድና ሙሉ ፎቶዎን በTelegram ይላኩልን።",
-            vipAlert: "ፎቶ ማየት እና መምረጥ የሚቻለው 300 ETB በTelebirr (0988267151) ሲከፈል ብቻ ነው። አሁን ወደ Telegram (+251713631074) ይወስድዎታል።"
+            payBoxDesc: "ፎቶ በTelegram ለማየት እና ለመምረጥ በ <strong>Telebirr: 0988267151</strong> ላይ <strong>300 ETB</strong> ይላኩና የማረጋገጫ መልዕክቱን በTelegram ይላኩልን።",
+            tgBtn: "✈️ ፎቶ በTelegram ይመልከቱ (+251713631074)",
+            feedTitle: "አስተያየትዎን / ጥያቄዎን እዚህ ይጻፉ", lblFeedName: "ስም (አማራጭ)", lblFeedMsg: "አስተያየትዎ", btnSendFeed: "አስተያየቱን በTelegram ላክ",
+            safetyTitle: "ደህንነት እና ህግ (100% Privacy)", safeL1: "ምስጢርዎን እና መረጃዎን 100% እንጠብቃለን።", safeL2: "ዕድሜያቸው ከ18 ዓመት በታች የሆኑ ሰዎች መመዝገብ አይችሉም።",
+            safeL3: "ፎቶ በTelegram ማየት የሚችሉት የ300 ETB ክፍያ የፈጸሙ ብቻ ናቸው (ማውረድ አይቻልም)።",
+            savedMsg: "ምዝገባዎ በተሳካ ሁኔታ ተቀምጧል! አሁን በTelegram ይከፈታል። እባክዎ ጉርድና ሙሉ ፎቶዎን ይላኩልን።",
+            vipAlert: "ፎቶ በTelegram ማየት የሚቻለው 300 ETB በTelebirr (0988267151) ሲከፈል ብቻ ነው።"
+        },
+        en: {
+            navHome: "Profiles", navReg: "Register", navPlans: "Plans", navFeed: "Feedback", navSafety: "Privacy",
+            heroTitle: "Find your life partner safely and respectfully.",
+            heroSub: "Register, prepare your passport and full body photos, and connect with serious partners.",
+            heroBtn: "Register Now (Free)", filterTitle: "Search Filter", optAllG: "All (Gender)",
+            cityPlaceholder: "City...",
+            photoShortLock: "🔒 Passport Photo\n(Telegram VIP 300)",
+            photoFullLock: "🔒 Full Photo\n(Telegram VIP 300)",
+            connectBtn: "View Photo on Telegram (300 ETB)",
+            regTitle: "Marriage Registration Form", lblName: "Full Name", lblGender: "Gender", lblAge: "Age",
+            lblCity: "City", lblPhone: "Phone Number (Kept Secret)", lblJob: "Job & Education",
+            lblPhotoShort: "📸 Passport / Face Photo", lblPhotoFull: "🧍 Full Body Photo",
+            lblBio: "About you and what you seek in a partner", btnSaveUser: "Finish & Send via Telegram",
+            freePlanTitle: "Free Plan", freeL1: "✅ Register & submit info", freeL2: "✅ Browse names & cities", freeL3: "❌ View photos on Telegram",
+            freePlanBtn: "Register Free", vipPlanTitle: "👑 VIP (1 Month)", vipL1: "✅ Everything in Free", vipL2: "✅ View passport & full photos on Telegram",
+            vipL3: "✅ Unlimited phone & chat access", vipPlanBtn: "Pay via Telebirr (300 ETB)",
+            payBoxTitle: "Payment Instructions (Telebirr)",
+            payBoxDesc: "To view photos on Telegram, send <strong>300 ETB</strong> to <strong>Telebirr: 0988267151</strong> and send your Transaction ID via Telegram.",
+            tgBtn: "✈️ View Photos on Telegram (+251713631074)",
+            feedTitle: "Write Your Feedback / Comment / Question", lblFeedName: "Name (Optional)", lblFeedMsg: "Your Feedback", btnSendFeed: "Send Feedback to Telegram",
+            safetyTitle: "Safety & Privacy (100% Safe)", safeL1: "We protect your privacy and information 100%.", safeL2: "Users under 18 years old are not allowed.",
+            safeL3: "Only users who paid 300 ETB can view candidate photos on Telegram (downloading is disabled).",
+            savedMsg: "Registration saved! Telegram will open now. Please send your passport and full body photos there.",
+            vipAlert: "Only users who paid 300 ETB via Telebirr (0988267151) can view photos on Telegram."
         }
     };
 
@@ -424,14 +503,15 @@
         { name: "Kadir M.", gender: "Dhiira", age: 29, city: "Adaamaa", job: "Injinarii", bio: "Hiriyyaa jireenyaa amanamtuu fi kabaja qabdu waliin bultii ijaaruu barbaada." }
     ];
 
+    function closePrivacy() {
+        document.getElementById('privacyModal').style.display = 'none';
+    }
+
     function previewFile(input, imgId) {
         const img = document.getElementById(imgId);
         if (input.files && input.files[0]) {
             const reader = new FileReader();
-            reader.onload = function(e) {
-                img.src = e.target.result;
-                img.style.display = 'block';
-            };
+            reader.onload = function(e) { img.src = e.target.result; img.style.display = 'block'; };
             reader.readAsDataURL(input.files[0]);
         }
     }
@@ -443,6 +523,7 @@
         document.getElementById('navHome').innerText = t.navHome;
         document.getElementById('navReg').innerText = t.navReg;
         document.getElementById('navPlans').innerText = t.navPlans;
+        document.getElementById('navFeed').innerText = t.navFeed;
         document.getElementById('navSafety').innerText = t.navSafety;
         document.getElementById('heroTitle').innerText = t.heroTitle;
         document.getElementById('heroSub').innerText = t.heroSub;
@@ -461,23 +542,23 @@
         document.getElementById('lblPhotoFull').innerText = t.lblPhotoFull;
         document.getElementById('lblBio').innerText = t.lblBio;
         document.getElementById('btnSaveUser').innerText = t.btnSaveUser;
-
         document.getElementById('freePlanTitle').innerText = t.freePlanTitle;
         document.getElementById('freeL1').innerText = t.freeL1;
         document.getElementById('freeL2').innerText = t.freeL2;
         document.getElementById('freeL3').innerText = t.freeL3;
-        document.getElementById('freeL4').innerText = t.freeL4;
         document.getElementById('freePlanBtn').innerText = t.freePlanBtn;
         document.getElementById('vipPlanTitle').innerText = t.vipPlanTitle;
         document.getElementById('vipL1').innerText = t.vipL1;
         document.getElementById('vipL2').innerText = t.vipL2;
         document.getElementById('vipL3').innerText = t.vipL3;
-        document.getElementById('vipL4').innerText = t.vipL4;
         document.getElementById('vipPlanBtn').innerText = t.vipPlanBtn;
         document.getElementById('payBoxTitle').innerText = t.payBoxTitle;
         document.getElementById('payBoxDesc').innerHTML = t.payBoxDesc;
         document.getElementById('tgBtn').innerText = t.tgBtn;
-
+        document.getElementById('feedTitle').innerText = t.feedTitle;
+        document.getElementById('lblFeedName').innerText = t.lblFeedName;
+        document.getElementById('lblFeedMsg').innerText = t.lblFeedMsg;
+        document.getElementById('btnSendFeed').innerText = t.btnSendFeed;
         document.getElementById('safetyTitle').innerText = t.safetyTitle;
         document.getElementById('safeL1').innerText = t.safeL1;
         document.getElementById('safeL2').innerText = t.safeL2;
@@ -485,6 +566,7 @@
 
         document.getElementById('btnOm').classList.toggle('active', lang === 'om');
         document.getElementById('btnAm').classList.toggle('active', lang === 'am');
+        document.getElementById('btnEn').classList.toggle('active', lang === 'en');
 
         renderProfiles();
     }
@@ -518,14 +600,14 @@
                     </div>
                     <p style="font-size:0.9rem; margin-bottom:10px;">${p.bio}</p>
                     <span class="badge">${p.gender}</span>
-                    <button class="btn-primary" style="padding:8px; font-size:0.85rem; margin-top:10px;" onclick="connectVIP('${p.name}')">${texts[currentLang].connectBtn}</button>
+                    <button class="btn-primary" style="padding:8px; font-size:0.84rem; margin-top:10px;" onclick="connectVIP('${p.name}')">${texts[currentLang].connectBtn}</button>
                 </div>`;
         });
     }
 
     function connectVIP(profileName) {
         alert(texts[currentLang].vipAlert);
-        const msg = encodeURIComponent(`Akkam / ሰላም! Gaa'ilaa / ትዳር irraa: Suuraa (Photo) fi bilbila "${profileName}" ilaaluu & filachuuf kaffaltii VIP 300 ETB (Telebirr 0988267151) kaffaluun barbaada.`);
+        const msg = encodeURIComponent(`Akkam / ሰላም / Hello! Gaa'ilaa / ትዳር irraa: Suuraa "${profileName}" Telegram irraa ilaaluuf kaffaltii VIP 300 ETB (Telebirr 0988267151) kaffaluun barbaada.`);
         window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
     }
 
@@ -545,10 +627,8 @@
 
         alert(texts[currentLang].savedMsg);
         const msg = encodeURIComponent(
-            `❤️ Galmee Haaraa / አዲስ ምዝገባ (Gaa'ilaa / ትዳር)\n` +
-            `Maqaa: ${uName}\nSaala: ${uGender}\nUmrii: ${uAge}\n` +
-            `Magaalaa: ${uCity}\nBilbila: ${uPhone}\nHojii: ${uJob}\nIbsa: ${uBio}\n\n` +
-            `📸 (Suuraa gurdi fi suuraa guutuu kee asirratti nuuf ergi / ጉርድና ሙሉ ፎቶዎን እዚህ ይላኩልን)`
+            `❤️ Galmee Haaraa / አዲስ ምዝገባ\nMaqaa: ${uName}\nSaala: ${uGender}\nUmrii: ${uAge}\n` +
+            `Magaalaa: ${uCity}\nBilbila: ${uPhone}\nHojii: ${uJob}\nIbsa: ${uBio}\n\n📸 (Suuraa gurdi fi guutuu asirratti ergi)`
         );
         window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
 
@@ -559,9 +639,57 @@
         showTab('home', document.getElementById('navHome'));
     }
 
-    function payTelebirr() {
-        const msg = encodeURIComponent(`Akkam / ሰላም! Gaa'ilaa / ትዳር VIP (300 ETB) karaa Telebirr 0988267151 kaffaleera. Kunoo ergaa mirkaneessaa (Transaction ID): `);
+    function sendFeedback(e) {
+        e.preventDefault();
+        const name = document.getElementById('fName').value || "Anonymous";
+        const msgText = document.getElementById('fMsg').value;
+        const msg = encodeURIComponent(`💬 Yaada / Feedback (Gaa'ilaa / ትዳር)\nMaqaa: ${name}\nYaada: ${msgText}`);
         window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
+        document.getElementById('fName').value = '';
+        document.getElementById('fMsg').value = '';
+    }
+
+    function payTelebirr() {
+        const msg = encodeURIComponent(`Akkam / ሰላም! Gaa'ilaa / ትዳር VIP (300 ETB) karaa Telebirr 0988267151 kaffaleera. Kunoo Transaction ID fi suuraa ilaaluun barbaada: `);
+        window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
+    }
+
+    /* Admin Panel Functions */
+    function loginAdmin() {
+        const pass = document.getElementById('adminPass').value;
+        if (pass === ADMIN_PASSWORD) {
+            document.getElementById('adminLoginBox').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            renderAdminList();
+        } else {
+            alert("Password dogoggora dha! / Wrong password!");
+        }
+    }
+
+    function logoutAdmin() {
+        document.getElementById('adminLoginBox').style.display = 'block';
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminPass').value = '';
+    }
+
+    function renderAdminList() {
+        document.getElementById('adminCount').innerText = profiles.length;
+        const list = document.getElementById('adminList');
+        list.innerHTML = '';
+        profiles.forEach((p, idx) => {
+            list.innerHTML += `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid #eee;">
+                    <span><strong>${p.name}</strong> (${p.age}, ${p.city})</span>
+                    <button class="btn-danger" onclick="deleteProfile(${idx})">Haqi</button>
+                </div>`;
+        });
+    }
+
+    function deleteProfile(idx) {
+        profiles.splice(idx, 1);
+        localStorage.setItem('gaailaaProfiles', JSON.stringify(profiles));
+        renderAdminList();
+        renderProfiles();
     }
 
     renderProfiles();
