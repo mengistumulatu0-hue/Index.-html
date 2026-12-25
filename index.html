@@ -294,7 +294,7 @@
     <div id="home" class="tab-section active">
         <div class="hero">
             <h1 id="heroTitle">Hiriyyaa jireenyaa keetii haala amansiisaa fi kabaja qabuun argadhu.</h1>
-            <p id="heroSub">Galmaa'i, suuraa gurdiifi guutuu kee qopheessi, namoota kaayyoo gaa'elaa qaban waliin wal-bari.</p>
+            <p id="heroSub">Galmaa'i, suuraa guutuu 2 qopheessi, namoota kaayyoo gaa'elaa qaban waliin wal-bari.</p>
             <button class="btn-gold" onclick="showTab('register', document.getElementById('navReg'))" id="heroBtn">Amma Galmaa'i (Bilisa)</button>
         </div>
 
@@ -350,16 +350,16 @@
                     <input type="text" id="uJob" required placeholder="Fkn: Barsiisaa, Daldalaa">
                 </div>
                 <div class="form-group">
-                    <label id="lblPhotoShort">📸 Suuraa Gurdi / Fuulaa (Passport Photo)</label>
-                    <input type="file" id="uPhotoShort" accept="image/*" required onchange="previewFile(this, 'prevShort')">
+                    <label id="lblPhotoFull1">🧍 Suuraa Guutuu 1ffaa (Full Body Photo 1)</label>
+                    <input type="file" id="uPhotoFull1" accept="image/*" required onchange="previewFile(this, 'prevFull1')">
                 </div>
                 <div class="form-group">
-                    <label id="lblPhotoFull">🧍 Suuraa Guutuu (Full Body Photo)</label>
-                    <input type="file" id="uPhotoFull" accept="image/*" required onchange="previewFile(this, 'prevFull')">
+                    <label id="lblPhotoFull2">🧍 Suuraa Guutuu 2ffaa (Full Body Photo 2)</label>
+                    <input type="file" id="uPhotoFull2" accept="image/*" required onchange="previewFile(this, 'prevFull2')">
                 </div>
                 <div class="preview-row">
-                    <img id="prevShort" class="preview-img" alt="Short Photo" oncontextmenu="return false;" draggable="false">
-                    <img id="prevFull" class="preview-img" alt="Full Photo" oncontextmenu="return false;" draggable="false">
+                    <img id="prevFull1" class="preview-img" alt="Full Photo 1" oncontextmenu="return false;" draggable="false">
+                    <img id="prevFull2" class="preview-img" alt="Full Photo 2" oncontextmenu="return false;" draggable="false">
                 </div>
                 <div class="form-group" style="margin-top:10px;">
                     <label id="lblBio">Waa'ee kee fi wanta hiriyyaa irraa barbaaddu</label>
@@ -388,7 +388,7 @@
                 <div class="price">300 ETB</div>
                 <ul>
                     <li id="vipL1">✅ Hunda kan bilisaa keessa jiru</li>
-                    <li id="vipL2">✅ Suuraa gurdi fi guutuu Telegram irraa ilaaluu</li>
+                    <li id="vipL2">✅ Suuraa guutuu 2 Telegram irraa ilaaluu</li>
                     <li id="vipL3">✅ Isheenis innis yoo wal filatan qofa wal qunnamu</li>
                 </ul>
                 <button class="btn-gold" style="width:100%;" id="vipPlanBtn" onclick="payTelebirr()">Telebirr'n Kaffali (300 ETB)</button>
@@ -494,20 +494,20 @@
         om: {
             navHome: "Kaadhimamtoota", navReg: "Galmaa'i", navPlans: "Kaffaltii", navFeed: "Yaada", navSafety: "Nageenyaa",
             heroTitle: "Hiriyyaa jireenyaa keetii haala amansiisaa fi kabaja qabuun argadhu.",
-            heroSub: "Galmaa'i, suuraa gurdiifi guutuu kee qopheessi, namoota kaayyoo gaa'elaa qaban waliin wal-bari.",
+            heroSub: "Galmaa'i, suuraa guutuu 2 qopheessi, namoota kaayyoo gaa'elaa qaban waliin wal-bari.",
             heroBtn: "Amma Galmaa'i (Bilisa)", filterTitle: "Filannoo Barbaachaa (Filter)", optAllG: "Hunda (Saala)",
             optMale: "Dhiira", optFemale: "Dubartii",
             cityPlaceholder: "Magaalaa...",
-            photoShortLock: "🔒 Suuraa Gurdi\n(Telegram VIP 300)",
-            photoFullLock: "🔒 Suuraa Guutuu\n(Telegram VIP 300)",
+            photoFull1Lock: "🔒 Suuraa Guutuu 1\n(Telegram VIP 300)",
+            photoFull2Lock: "🔒 Suuraa Guutuu 2\n(Telegram VIP 300)",
             connectBtn: "Filadhu (Yoo wal filattan wal qunnamtu)",
             regTitle: "Unka Galmee Gaa'elaa", lblName: "Maqaa Guutuu", phName: "Fkn: Caaltu Tolasaa",
             lblGender: "Saala", lblAge: "Umrii", lblCity: "Magaalaa", phCity: "Finfinnee, Adaamaa...",
             lblPhone: "Bilbila (Admin qofaaf mul'ata)", lblJob: "Hojii fi Barumsa", phJob: "Fkn: Barsiisaa, Daldalaa",
-            lblPhotoShort: "📸 Suuraa Gurdi / Fuulaa (Passport Photo)", lblPhotoFull: "🧍 Suuraa Guutuu (Full Body Photo)",
+            lblPhotoFull1: "🧍 Suuraa Guutuu 1ffaa (Full Body Photo 1)", lblPhotoFull2: "🧍 Suuraa Guutuu 2ffaa (Full Body Photo 2)",
             lblBio: "Waa'ee kee fi wanta hiriyyaa irraa barbaaddu", btnSaveUser: "Galmee Fixi & Telegram'n Ergi",
             freePlanTitle: "Bilisa (Free)", freeL1: "✅ Galmaa'uu fi odeeffannoo kaa'uu", freeL2: "✅ Maqaa fi magaalaa ilaaluu", freeL3: "❌ Suuraa Telegram irraa ilaaluu",
-            freePlanBtn: "Bilisaan Galmaa'i", vipPlanTitle: "👑 VIP (Ji'a 1)", vipL1: "✅ Hunda kan bilisaa keessa jiru", vipL2: "✅ Suuraa gurdi fi guutuu Telegram irraa ilaaluu",
+            freePlanBtn: "Bilisaan Galmaa'i", vipPlanTitle: "👑 VIP (Ji'a 1)", vipL1: "✅ Hunda kan bilisaa keessa jiru", vipL2: "✅ Suuraa guutuu 2 Telegram irraa ilaaluu",
             vipL3: "✅ Isheenis innis yoo wal filatan qofa wal qunnamu", vipPlanBtn: "Telebirr'n Kaffali (300 ETB)",
             payBoxTitle: "Akkaataa Kaffaltii (Telebirr)",
             payBoxDesc: "Suuraa karaa Telegram ilaaluuf fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram irratti nuuf ergaa.",
@@ -523,26 +523,26 @@
             admChkALbl: "✅ Namni 1ffaan (Isheen) filatteetti / hayyamteetti", admChkBLbl: "✅ Namni 2ffaan (Inni) filateera / hayyameera",
             admMatchLocked: "🔒 Lamaan isaanii wal filachuu qabu", admMatchReady: "🎉 Lamaan isaanii Wal-qunnamsiisi (Match!)",
             admCountLbl: "Waliigala kaadhimamtootaa", admLogoutBtn: "Ba'i (Logout)", admDeleteBtn: "Haqi",
-            savedMsg: "Galmeen kee milkiin kuufameera! Amma Telegram irratti siif banama. Maaloo suuraa gurdiifi suuraa guutuu kee nuuf ergi.",
+            savedMsg: "Galmeen kee milkiin kuufameera! Amma Telegram irratti siif banama. Maaloo suuraa guutuu 2 nuuf ergi.",
             vipAlert: "Filannoon kee gara Admin ergama. Isheenis innis yoo wal filattan qofa Admin bilbila walii kenna."
         },
         am: {
             navHome: "እጩዎች", navReg: "ይመዝገቡ", navPlans: "ክፍያ", navFeed: "አስተያየት", navSafety: "ደህንነት",
             heroTitle: "የትዳር አጋርዎን በታማኝነት እና በክብር ያግኙ።",
-            heroSub: "ይመዝገቡ፣ የጉርድና ሙሉ ፎቶዎን ያዘጋጁ፣ ለትዳር ዝግጁ ከሆኑ ሰዎች ጋር ይተዋወቁ።",
+            heroSub: "ይመዝገቡ፣ 2 ሙሉ ፎቶዎችዎን ያዘጋጁ፣ ለትዳር ዝግጁ ከሆኑ ሰዎች ጋር ይተዋወቁ።",
             heroBtn: "አሁኑኑ ይመዝገቡ (ነጻ)", filterTitle: "የፍለጋ ማጣሪያ", optAllG: "ሁሉም (ጾታ)",
             optMale: "ወንድ", optFemale: "ሴት",
             cityPlaceholder: "ከተማ...",
-            photoShortLock: "🔒 ጉርድ ፎቶ\n(Telegram VIP 300)",
-            photoFullLock: "🔒 ሙሉ ፎቶ\n(Telegram VIP 300)",
+            photoFull1Lock: "🔒 ሙሉ ፎቶ 1\n(Telegram VIP 300)",
+            photoFull2Lock: "🔒 ሙሉ ፎቶ 2\n(Telegram VIP 300)",
             connectBtn: "ይምረጡ (ሁለታችሁም ከተመራረጣችሁ ይገናኛሉ)",
             regTitle: "የትዳር ምዝገባ ቅጽ", lblName: "ሙሉ ስም", phName: "ምሳሌ: ጫልቱ ቶለሳ",
             lblGender: "ጾታ", lblAge: "ዕድሜ", lblCity: "ከተማ", phCity: "አዲስ አበባ፣ አዳማ...",
             lblPhone: "ስልክ ቁጥር (ለAdmin ብቻ የሚታይ)", lblJob: "ሥራ እና ትምህርት", phJob: "ምሳሌ: መምህር፣ ነጋዴ",
-            lblPhotoShort: "📸 ጉርድ ፎቶ (Passport Photo)", lblPhotoFull: "🧍 ሙሉ ፎቶ (Full Body Photo)",
+            lblPhotoFull1: "🧍 ሙሉ ፎቶ 1ኛ (Full Body Photo 1)", lblPhotoFull2: "🧍 ሙሉ ፎቶ 2ኛ (Full Body Photo 2)",
             lblBio: "ስለራስዎ እና ከትዳር አጋርዎ የሚፈልጉትን ይግለጹ", btnSaveUser: "ምዝገባውን ጨርስ & በTelegram ላክ",
             freePlanTitle: "ነጻ (Free)", freeL1: "✅ መመዝገብ እና መረጃ ማስገባት", freeL2: "✅ ስም እና ከተማ መመልከት", freeL3: "❌ ፎቶ በTelegram ማየት",
-            freePlanBtn: "በነጻ ይመዝገቡ", vipPlanTitle: "👑 VIP (ለ1 ወር)", vipL1: "✅ በነጻው ውስጥ ያሉት ሁሉም", vipL2: "✅ ጉርድና ሙሉ ፎቶ በTelegram ማየት",
+            freePlanBtn: "በነጻ ይመዝገቡ", vipPlanTitle: "👑 VIP (ለ1 ወር)", vipL1: "✅ በነጻው ውስጥ ያሉት ሁሉም", vipL2: "✅ 2 ሙሉ ፎቶዎችን በTelegram ማየት",
             vipL3: "✅ ሁለቱም ከተመራረጡ ብቻ ይገናኛሉ", vipPlanBtn: "በTelebirr ይክፈሉ (300 ETB)",
             payBoxTitle: "የክፍያ መንገድ (Telebirr)",
             payBoxDesc: "ፎቶ በTelegram ለማየት እና ለመምረጥ በ <strong>Telebirr: 0988267151</strong> ላይ <strong>300 ETB</strong> ይላኩና የማረጋገጫ መልዕክቱን በTelegram ይላኩልን።",
@@ -558,26 +558,26 @@
             admChkALbl: "✅ 1ኛዋ (እሷ) መርጣለች / ፈቅዳለች", admChkBLbl: "✅ 2ኛው (እሱ) መርጧል / ፈቅዷል",
             admMatchLocked: "🔒 ሁለቱም መመራረጥ አለባቸው", admMatchReady: "🎉 ሁለቱንም አገናኝ (Match!)",
             admCountLbl: "ጠቅላላ እጩዎች", admLogoutBtn: "ውጣ (Logout)", admDeleteBtn: "ሰርዝ",
-            savedMsg: "ምዝገባዎ በተሳካ ሁኔታ ተቀምጧል! አሁን በTelegram ይከፈታል። እባክዎ ጉርድና ሙሉ ፎቶዎን ይላኩልን።",
+            savedMsg: "ምዝገባዎ በተሳካ ሁኔታ ተቀምጧል! አሁን በTelegram ይከፈታል። እባክዎ 2 ሙሉ ፎቶዎችዎን ይላኩልን።",
             vipAlert: "ምርጫዎ ወደ Admin ይላካል። እሷም እሱም ከተመራረጡ ብቻ Admin ስልክ ቁጥር ይሰጣል።"
         },
         en: {
             navHome: "Profiles", navReg: "Register", navPlans: "Plans", navFeed: "Feedback", navSafety: "Privacy",
             heroTitle: "Find your life partner safely and respectfully.",
-            heroSub: "Register, prepare your passport and full body photos, and connect with serious partners.",
+            heroSub: "Register, prepare 2 full body photos, and connect with serious partners.",
             heroBtn: "Register Now (Free)", filterTitle: "Search Filter", optAllG: "All (Gender)",
             optMale: "Male", optFemale: "Female",
             cityPlaceholder: "City...",
-            photoShortLock: "🔒 Passport Photo\n(Telegram VIP 300)",
-            photoFullLock: "🔒 Full Photo\n(Telegram VIP 300)",
+            photoFull1Lock: "🔒 Full Photo 1\n(Telegram VIP 300)",
+            photoFull2Lock: "🔒 Full Photo 2\n(Telegram VIP 300)",
             connectBtn: "Select (Mutual Match Only)",
             regTitle: "Marriage Registration Form", lblName: "Full Name", phName: "e.g. Chaltu Tolasa",
             lblGender: "Gender", lblAge: "Age", lblCity: "City", phCity: "Addis Ababa, Adama...",
             lblPhone: "Phone Number (Visible to Admin only)", lblJob: "Job & Education", phJob: "e.g. Teacher, Merchant",
-            lblPhotoShort: "📸 Passport / Face Photo", lblPhotoFull: "🧍 Full Body Photo",
+            lblPhotoFull1: "🧍 Full Body Photo 1", lblPhotoFull2: "🧍 Full Body Photo 2",
             lblBio: "About you and what you seek in a partner", btnSaveUser: "Finish & Send via Telegram",
             freePlanTitle: "Free Plan", freeL1: "✅ Register & submit info", freeL2: "✅ Browse names & cities", freeL3: "❌ View photos on Telegram",
-            freePlanBtn: "Register Free", vipPlanTitle: "👑 VIP (1 Month)", vipL1: "✅ Everything in Free", vipL2: "✅ View passport & full photos on Telegram",
+            freePlanBtn: "Register Free", vipPlanTitle: "👑 VIP (1 Month)", vipL1: "✅ Everything in Free", vipL2: "✅ View 2 full photos on Telegram",
             vipL3: "✅ Connect only if both select each other", vipPlanBtn: "Pay via Telebirr (300 ETB)",
             payBoxTitle: "Payment Instructions (Telebirr)",
             payBoxDesc: "To view photos on Telegram, send <strong>300 ETB</strong> to <strong>Telebirr: 0988267151</strong> and send your Transaction ID via Telegram.",
@@ -593,7 +593,7 @@
             admChkALbl: "✅ Person 1 agreed / selected", admChkBLbl: "✅ Person 2 agreed / selected",
             admMatchLocked: "🔒 Both must select each other", admMatchReady: "🎉 Connect Both (Match!)",
             admCountLbl: "Total candidates", admLogoutBtn: "Logout", admDeleteBtn: "Delete",
-            savedMsg: "Registration saved! Telegram will open now. Please send your passport and full body photos there.",
+            savedMsg: "Registration saved! Telegram will open now. Please send your 2 full body photos there.",
             vipAlert: "Your choice is sent to Admin. Numbers are shared only on a mutual match."
         }
     };
@@ -679,8 +679,8 @@
         document.getElementById('lblPhone').innerText = t.lblPhone;
         document.getElementById('lblJob').innerText = t.lblJob;
         document.getElementById('uJob').placeholder = t.phJob;
-        document.getElementById('lblPhotoShort').innerText = t.lblPhotoShort;
-        document.getElementById('lblPhotoFull').innerText = t.lblPhotoFull;
+        document.getElementById('lblPhotoFull1').innerText = t.lblPhotoFull1;
+        document.getElementById('lblPhotoFull2').innerText = t.lblPhotoFull2;
         document.getElementById('lblBio').innerText = t.lblBio;
         document.getElementById('btnSaveUser').innerText = t.btnSaveUser;
 
@@ -764,8 +764,8 @@
                     <h3>${nameText}, ${p.age}</h3>
                     <div class="profile-meta">📍 ${cityText} | 💼 ${jobText}</div>
                     <div class="photo-lock">
-                        <div class="photo-box">${texts[currentLang].photoShortLock.replace('\n', '<br>')}</div>
-                        <div class="photo-box">${texts[currentLang].photoFullLock.replace('\n', '<br>')}</div>
+                        <div class="photo-box">${texts[currentLang].photoFull1Lock.replace('\n', '<br>')}</div>
+                        <div class="photo-box">${texts[currentLang].photoFull2Lock.replace('\n', '<br>')}</div>
                     </div>
                     <p style="font-size:0.9rem; margin-bottom:10px;">${bioText}</p>
                     <span class="badge">${genderText}</span>
@@ -797,13 +797,13 @@
         alert(texts[currentLang].savedMsg);
         const msg = encodeURIComponent(
             `❤️ Galmee Haaraa / አዲስ ምዝገባ\nMaqaa: ${uName}\nSaala: ${uGender}\nUmrii: ${uAge}\n` +
-            `Magaalaa: ${uCity}\nBilbila: ${uPhone}\nHojii: ${uJob}\nIbsa: ${uBio}\n\n📸 (Suuraa gurdi fi guutuu asirratti ergi)`
+            `Magaalaa: ${uCity}\nBilbila: ${uPhone}\nHojii: ${uJob}\nIbsa: ${uBio}\n\n📸 (Suuraa guutuu 2 asirratti ergi)`
         );
         window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
 
         document.getElementById('regForm').reset();
-        document.getElementById('prevShort').style.display = 'none';
-        document.getElementById('prevFull').style.display = 'none';
+        document.getElementById('prevFull1').style.display = 'none';
+        document.getElementById('prevFull2').style.display = 'none';
         renderProfiles();
         showTab('home', document.getElementById('navHome'));
     }
