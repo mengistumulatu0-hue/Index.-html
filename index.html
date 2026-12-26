@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="om">
 <head>
@@ -22,12 +23,29 @@
       padding: 14px 16px;
       background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
     }
+
+    /* LIVE Badge: Osoo hin seenin qulqulluu/laafaa dha */
     .live-badge {
-      background: var(--red); color: var(--white); padding: 5px 12px;
-      border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer;
-      animation: pulse 1.8s infinite;
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
     }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+    /* Yeroo Live seentu QOFA diimaa ta'ee ibsa */
+    .live-badge.active {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      box-shadow: 0 0 12px var(--red);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.65; } 100% { opacity: 1; } }
 
     .tabs { display: flex; gap: 18px; font-weight: bold; font-size: 16px; }
     .tabs span { cursor: pointer; opacity: 0.65; transition: 0.2s; }
@@ -174,7 +192,7 @@
 
   <!-- Top Bar -->
   <div class="top-bar">
-    <div class="live-badge" onclick="startLive()">🔴 LIVE</div>
+    <div class="live-badge" id="liveBadge" onclick="startLive()">• LIVE</div>
     <div class="tabs">
       <span onclick="switchTab(this)">Following</span>
       <span class="active" onclick="switchTab(this)">For You</span>
@@ -217,313 +235,4 @@
         <p id="msg0">Akkam jirta obboleessa koo? Baga gara M-Chat dhufte!</p>
         <div class="lang-btns">
           <button onclick="translateStatic('msg0', 'om')">Oromoo</button>
-          <button onclick="translateStatic('msg0', 'am')">አማርኛ</button>
-          <button onclick="translateStatic('msg0', 'en')">English</button>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <input type="text" id="chatInput" placeholder="Ergaa barreessi...">
-      <button onclick="sendChat()">Ergi</button>
-    </div>
-  </div>
-
-  <!-- AI BACKGROUND & FILTER MODAL -->
-  <div class="modal" id="effectModal">
-    <div class="modal-header"><span>✨ AI Background & Filters</span><button class="close-btn" onclick="closeAllModals()">X</button></div>
-    <div class="modal-body">
-      <p style="margin-bottom:12px;">Filterii viidiyoo irratti hojjetu filadhu:</p>
-      <div class="effect-grid">
-        <div class="effect-box" style="background:#fff;" onclick="applyFilter('none')">Normal</div>
-        <div class="effect-box" style="background:linear-gradient(135deg,#e60000,#ffcc00); color:#fff;" onclick="applyFilter('contrast(1.3) saturate(1.6)')">Diimaa-Keelloo</div>
-        <div class="effect-box" style="background:#222; color:#fff;" onclick="applyFilter('grayscale(100%)')">Gurraacha-Adii</div>
-        <div class="effect-box" style="background:#ffe0b2;" onclick="applyFilter('sepia(80%)')">AI Warm</div>
-        <div class="effect-box" style="background:#e3f2fd;" onclick="applyFilter('brightness(1.25) contrast(1.1)')">AI Bright</div>
-        <div class="effect-box" style="background:#f3e5f5;" onclick="applyFilter('hue-rotate(90deg)')">AI Neon</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LIVE STREAM MODAL -->
-  <div class="modal" id="liveModal">
-    <div class="modal-header"><span>🔴 M-Chat LIVE (Camera)</span><button class="close-btn" onclick="stopLive()">Cufi</button></div>
-    <div class="modal-body">
-      <video id="livePreview" autoplay playsinline muted></video>
-      <p id="liveStatus" style="font-weight:bold; color:var(--red);">Kaameeraan qophaa'aa jira...</p>
-    </div>
-  </div>
-
-  <!-- ADMIN PANEL CONTROL MODAL -->
-  <div class="modal" id="adminModal">
-    <div class="modal-header"><span>🛡️ Admin Panel Control</span><button class="close-btn" onclick="closeAllModals()">X</button></div>
-    <div class="modal-body" id="adminBody"></div>
-  </div>
-
-  <script>
-    let videos = [
-      {
-        id: 1,
-        user: "@oromia_star",
-        verified: true,
-        caption: "Baga gara M-Chat dhuftan! Appii 100% TikTok fakkaatu 🔥 #MChat #Oromia",
-        music: "M-Chat Sound - Original",
-        likes: 1245,
-        liked: false,
-        views: 5420,
-        followState: 0, // 0: Follow, 1: Following, 2: Follow Back
-        comments: [
-          { user: "@chala", text: "Baay'ee bareedaa dha!" },
-          { user: "@sara", text: "Appiin kun dhuguma TikTok fakkaata!" }
-        ],
-        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-      },
-      {
-        id: 2,
-        user: "@arsi_creator",
-        verified: false,
-        caption: "Viidiyoo lammaffaa! Screen lama tuqi (Tap-Tap) ❤️ #Ethiopia",
-        music: "Geerarsa Remix",
-        likes: 890,
-        liked: false,
-        views: 3120,
-        followState: 2,
-        comments: [
-          { user: "@tolasa", text: "Hojii gaarii!" }
-        ],
-        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
-      }
-    ];
-
-    let activeVideoId = 1;
-    let currentFilter = 'none';
-    let liveStream = null;
-
-    function renderFeed() {
-      const feed = document.getElementById('feed');
-      feed.innerHTML = '';
-      videos.forEach(v => {
-        const slide = document.createElement('div');
-        slide.className = 'video-slide';
-        slide.dataset.id = v.id;
-        slide.ondblclick = (e) => tapLike(e, v.id);
-
-        const fText = v.followState === 0 ? 'Follow' : v.followState === 1 ? 'Following' : 'Follow Back';
-        const fClass = v.followState === 1 ? 'follow-btn following' : 'follow-btn';
-
-        slide.innerHTML = `
-          <video src="${v.url}" loop playsinline muted autoplay style="filter:${currentFilter}" onclick="togglePlay(this)"></video>
-          <div class="video-gradient"></div>
-
-          <div class="actions">
-            <div class="profile-avatar">
-              ${v.user.charAt(1).toUpperCase()}
-              <div class="profile-plus" onclick="toggleFollow(${v.id})">${v.followState === 1 ? '✓' : '+'}</div>
-            </div>
-            <div class="action-btn" onclick="toggleLike(${v.id})">
-              <div class="icon ${v.liked ? 'liked' : ''}">❤️</div>
-              <span>${v.likes}</span>
-            </div>
-            <div class="action-btn" onclick="openComments(${v.id})">
-              <div class="icon">💬</div>
-              <span>${v.comments.length}</span>
-            </div>
-            <div class="action-btn" onclick="shareVideo(${v.id})">
-              <div class="icon">↗️</div>
-              <span>Share</span>
-            </div>
-            <div class="action-btn" onclick="openModal('effectModal')">
-              <div class="icon">✨</div>
-              <span>AI FX</span>
-            </div>
-            <div class="music-disc">🎵</div>
-          </div>
-
-          <div class="video-info">
-            <div class="user-row">
-              <span class="username">${v.user}</span>
-              ${v.verified ? '<span class="verified">✓</span>' : ''}
-              <button class="${fClass}" onclick="toggleFollow(${v.id})">${fText}</button>
-            </div>
-            <div class="caption">${v.caption}</div>
-            <div class="meta">
-              <span>🎵 ${v.music}</span>
-              <span>👁️ ${v.views} Views</span>
-            </div>
-          </div>
-        `;
-        feed.appendChild(slide);
-      });
-    }
-
-    function togglePlay(vid) {
-      if (vid.paused) vid.play(); else vid.pause();
-    }
-
-    function toggleLike(id) {
-      const v = videos.find(x => x.id === id);
-      v.liked = !v.liked;
-      v.likes += v.liked ? 1 : -1;
-      renderFeed();
-    }
-
-    function tapLike(e, id) {
-      const v = videos.find(x => x.id === id);
-      if (!v.liked) toggleLike(id);
-      const heart = document.createElement('div');
-      heart.className = 'tap-heart';
-      heart.innerText = '❤️';
-      heart.style.left = (e.clientX - 42) + 'px';
-      heart.style.top = (e.clientY - 42) + 'px';
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 750);
-    }
-
-    function toggleFollow(id) {
-      const v = videos.find(x => x.id === id);
-      v.followState = (v.followState + 1) % 3;
-      renderFeed();
-    }
-
-    function shareVideo(id) {
-      const link = window.location.href.split('#')[0] + '#video=' + id;
-      if (navigator.share) {
-        navigator.share({ title: 'M-Chat Video', url: link });
-      } else {
-        navigator.clipboard?.writeText(link);
-        alert('Linkiin viidiyoo copy ta\'eera: ' + link);
-      }
-    }
-
-    function openComments(id) {
-      activeVideoId = id;
-      const v = videos.find(x => x.id === id);
-      document.getElementById('commentTitle').innerText = `Comments (${v.comments.length})`;
-      const list = document.getElementById('commentList');
-      list.innerHTML = v.comments.map(c => `<div class="card"><b>${c.user}:</b> ${c.text}</div>`).join('');
-      openModal('commentModal');
-    }
-
-    function addComment() {
-      const inp = document.getElementById('commentInput');
-      if (!inp.value.trim()) return;
-      const v = videos.find(x => x.id === activeVideoId);
-      v.comments.push({ user: "@ati", text: inp.value.trim() });
-      inp.value = '';
-      openComments(activeVideoId);
-      renderFeed();
-    }
-
-    function handleUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      videos.unshift({
-        id: Date.now(),
-        user: "@ati_creator",
-        verified: true,
-        caption: "Viidiyoo haaraa ani amma maxxanse! 🔥 #MChat",
-        music: "Original Sound",
-        likes: 1,
-        liked: true,
-        views: 1,
-        followState: 0,
-        comments: [],
-        url: url
-      });
-      renderFeed();
-      document.getElementById('feed').scrollTop = 0;
-      alert('Viidiyoon kee milkaa\'inaan maxxanfameera!');
-    }
-
-    function applyFilter(f) {
-      currentFilter = f;
-      renderFeed();
-      closeAllModals();
-    }
-
-    function translateStatic(elId, lang) {
-      const el = document.getElementById(elId);
-      if (lang === 'om') el.innerText = 'Akkam jirta obboleessa koo? Baga gara M-Chat dhufte!';
-      if (lang === 'am') el.innerText = 'እንደምን አለህ ወንድሜ? ወደ M-Chat እንኳን በደህና መጣህ!';
-      if (lang === 'en') el.innerText = 'How are you my brother? Welcome to M-Chat!';
-    }
-
-    function sendChat() {
-      const inp = document.getElementById('chatInput');
-      if (!inp.value.trim()) return;
-      const id = 'm' + Date.now();
-      const div = document.createElement('div');
-      div.className = 'card';
-      div.innerHTML = `<p id="${id}"><b>@ati:</b> ${inp.value.trim()}</p>`;
-      document.getElementById('chatList').appendChild(div);
-      inp.value = '';
-    }
-
-    async function startLive() {
-      openModal('liveModal');
-      try {
-        liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        document.getElementById('livePreview').srcObject = liveStream;
-        document.getElementById('liveStatus').innerText = '🔴 LIVE amma jalqabameera!';
-      } catch (err) {
-        document.getElementById('liveStatus').innerText = 'Kaameeraan hin banamne (Permission kenni).';
-      }
-    }
-
-    function stopLive() {
-      if (liveStream) liveStream.getTracks().forEach(t => t.stop());
-      closeAllModals();
-    }
-
-    function renderAdmin() {
-      const body = document.getElementById('adminBody');
-      const totalLikes = videos.reduce((s, v) => s + v.likes, 0);
-      body.innerHTML = `
-        <div class="card">
-          <b>📊 Stats Waliigalaa:</b><br>
-          Viidiyoo: ${videos.length} | Likes: ${totalLikes}
-        </div>
-        ${videos.map(v => `
-          <div class="card">
-            <b>${v.user}</b> (${v.views} views)<br>
-            <small>${v.caption}</small><br>
-            <button class="admin-btn" onclick="deleteVideo(${v.id})">Delete Video</button>
-            <button class="admin-btn" style="background:#111" onclick="toggleVerify(${v.id})">${v.verified ? 'Unverify' : 'Verify ✓'}</button>
-          </div>
-        `).join('')}
-      `;
-    }
-
-    function deleteVideo(id) {
-      videos = videos.filter(v => v.id !== id);
-      renderFeed();
-      renderAdmin();
-    }
-
-    function toggleVerify(id) {
-      const v = videos.find(x => x.id === id);
-      v.verified = !v.verified;
-      renderFeed();
-      renderAdmin();
-    }
-
-    function switchTab(el) {
-      document.querySelectorAll('.tabs span').forEach(s => s.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    function openModal(id) {
-      closeAllModals();
-      if (id === 'adminModal') renderAdmin();
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeAllModals() {
-      document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
-    }
-
-    renderFeed();
-  </script>
-</body>
-</html>
-
+          <button onclick="translateStatic('msg0', 'am')">አማርኛ</
