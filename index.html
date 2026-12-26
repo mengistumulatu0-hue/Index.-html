@@ -1,1067 +1,529 @@
 <!DOCTYPE html>
 <html lang="om">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gaa'ilaa / ትዳር | Hiriyyaa Jireenyaa Amansiisaa</title>
-    <style>
-        :root {
-            --primary: #880e4f;
-            --primary-dark: #4a0022;
-            --accent-gold: #d4af37;
-            --bg: #fdfaf6;
-            --card: #ffffff;
-            --dark: #2c101c;
-            --muted: #665;
-            --border: #e8dce1;
-            --soft-pink: #fce4ec;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: var(--bg); color: var(--dark); line-height: 1.6; padding-bottom: 50px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>M-Chat - 100% TikTok Style</title>
+  <style>
+    :root {
+      --red: #e60000;
+      --yellow: #ffcc00;
+      --white: #ffffff;
+      --dark: #000000;
+    }
 
-        /* Suuraa buufachuu (Download) fi tuquu dhorkuuf */
-        img {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
-            pointer-events: none;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--dark); color: var(--white); overflow: hidden; height: 100vh; width: 100vw; }
 
-        /* Welcome Modals (Step 1 & Step 2) */
-        .welcome-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(44, 16, 28, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 15px;
-            backdrop-filter: blur(4px);
-        }
-        .modal-box {
-            background: white;
-            max-width: 440px;
-            width: 100%;
-            border-radius: 20px;
-            padding: 28px 22px;
-            text-align: center;
-            border-top: 6px solid var(--accent-gold);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-            animation: popIn 0.3s ease;
-        }
-        @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        .modal-box .icon { font-size: 2.8rem; margin-bottom: 10px; }
-        .modal-box h2 { color: var(--primary); margin-bottom: 14px; font-size: 1.35rem; }
-        .modal-lang-row {
-            background: #fdf6f8;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 9px;
-            font-weight: 700;
-            font-size: 0.96rem;
-            color: var(--dark);
-        }
+    /* Top Bar */
+    .top-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+    }
+    .live-badge {
+      background: var(--red); color: var(--white); padding: 5px 12px;
+      border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
 
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 15px 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .brand { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
-        .brand span { color: var(--accent-gold); }
-        .lang-switch button {
-            background: rgba(255,255,255,0.16);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.4);
-            padding: 5px 11px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.8rem;
-            transition: 0.2s;
-        }
-        .lang-switch button.active { background: var(--accent-gold); color: var(--dark); border-color: var(--accent-gold); }
+    .tabs { display: flex; gap: 18px; font-weight: bold; font-size: 16px; }
+    .tabs span { cursor: pointer; opacity: 0.65; transition: 0.2s; }
+    .tabs .active { opacity: 1; color: var(--yellow); border-bottom: 2.5px solid var(--red); padding-bottom: 3px; }
+    .admin-icon-top { font-size: 20px; cursor: pointer; background: rgba(255,255,255,0.15); padding: 5px 9px; border-radius: 50%; }
 
-        nav { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-        nav button {
-            background: rgba(255,255,255,0.13);
-            color: white;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.83rem;
-            transition: 0.2s;
-        }
-        nav button.active-tab { background: white; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    /* Vertical Video Feed (TikTok Snap Scroll) */
+    .video-feed {
+      height: 100vh; width: 100vw;
+      overflow-y: scroll; scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+    .video-feed::-webkit-scrollbar { display: none; }
 
-        .container { max-width: 920px; margin: 22px auto; padding: 0 15px; }
-        .tab-section { display: none; }
-        .tab-section.active { display: block; }
+    .video-slide {
+      height: 100vh; width: 100vw; position: relative;
+      scroll-snap-align: start; overflow: hidden;
+      background: #111; display: flex; justify-content: center; align-items: center;
+    }
+    .video-slide video {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .video-gradient {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 35%, transparent 80%, rgba(0,0,0,0.5) 100%);
+    }
 
-        .hero {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 36px 24px;
-            border-radius: 18px;
-            text-align: center;
-            margin-bottom: 22px;
-            border-bottom: 5px solid var(--accent-gold);
-            box-shadow: 0 8px 25px rgba(136,14,79,0.2);
-        }
-        .hero h1 { font-size: 1.65rem; margin-bottom: 10px; line-height: 1.3; }
-        .hero p { font-size: 0.98rem; opacity: 0.93; margin-bottom: 20px; }
-        .btn-gold {
-            background: linear-gradient(135deg, #e6c35c, #c59b27);
-            color: var(--dark);
-            border: none;
-            padding: 13px 26px;
-            border-radius: 30px;
-            font-weight: 800;
-            cursor: pointer;
-            font-size: 0.96rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
+    /* Double-Tap Heart */
+    .tap-heart {
+      position: absolute; font-size: 85px; color: var(--red);
+      animation: pop 0.75s ease-out forwards; pointer-events: none; z-index: 25;
+      text-shadow: 0 0 15px rgba(255,204,0,0.8);
+    }
+    @keyframes pop {
+      0% { transform: scale(0.2) rotate(-15deg); opacity: 1; }
+      50% { transform: scale(1.25) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1.6) rotate(0deg); opacity: 0; }
+    }
 
-        .card {
-            background: var(--card);
-            border-radius: 16px;
-            padding: 22px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 18px rgba(136,14,79,0.06);
-            border: 1px solid var(--border);
-        }
-        .card h2 { color: var(--primary); margin-bottom: 14px; font-size: 1.25rem; display: flex; align-items: center; gap: 6px; }
-        .form-group { margin-bottom: 14px; }
-        label.field-lbl { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: var(--primary-dark); }
-        input[type="text"], input[type="tel"], input[type="number"], input[type="password"], select, textarea {
-            width: 100%;
-            padding: 11px;
-            border: 1.5px solid #d8c8ce;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            background: #fdfbfc;
-            outline: none;
-        }
-        input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    /* Right Side Actions */
+    .actions {
+      position: absolute; right: 12px; bottom: 82px; z-index: 20;
+      display: flex; flex-direction: column; align-items: center; gap: 15px;
+    }
+    .profile-avatar {
+      position: relative; width: 48px; height: 48px; border-radius: 50%;
+      border: 2px solid var(--yellow); background: var(--red);
+      display: flex; justify-content: center; align-items: center;
+      font-weight: bold; font-size: 18px; margin-bottom: 6px;
+    }
+    .profile-plus {
+      position: absolute; bottom: -8px; background: var(--red); color: var(--white);
+      border: 1.5px solid var(--white); border-radius: 50%; width: 20px; height: 20px;
+      font-size: 14px; display: flex; justify-content: center; align-items: center; cursor: pointer;
+    }
+    .action-btn {
+      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    }
+    .action-btn .icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,0.35); border: 1.5px solid rgba(255,204,0,0.7);
+      display: flex; justify-content: center; align-items: center; font-size: 22px; transition: 0.2s;
+    }
+    .action-btn .icon.liked { background: var(--red); border-color: var(--white); transform: scale(1.1); }
+    .action-btn span { font-size: 12px; margin-top: 3px; font-weight: bold; }
 
-        /* Sanduuqa xiqqaa Mallattoo Right (✓) itti godhan */
-        .chip-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 4px;
-        }
-        .chip-option {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            background: #fdf6f8;
-            border: 1.5px solid #decbd2;
-            padding: 8px 13px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: 0.2s;
-            user-select: none;
-        }
-        .chip-option input[type="checkbox"],
-        .chip-option input[type="radio"] {
-            width: 17px;
-            height: 17px;
-            accent-color: var(--primary);
-            cursor: pointer;
-        }
-        .chip-option:has(input:checked) {
-            background: var(--soft-pink);
-            border-color: var(--primary);
-            color: var(--primary-dark);
-        }
+    /* Spinning Music Disc */
+    .music-disc {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle, var(--yellow) 25%, #222 28%, #111 100%);
+      border: 4px solid #333; display: flex; justify-content: center; align-items: center;
+      font-size: 14px; animation: spin 4s linear infinite; margin-top: 6px;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-        .btn-primary {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 13px;
-            border-radius: 12px;
-            font-size: 0.98rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 8px;
-            box-shadow: 0 4px 10px rgba(136,14,79,0.2);
-        }
-        .btn-tg {
-            display: inline-block;
-            width: 100%;
-            text-align: center;
-            text-decoration: none;
-            background: #0088cc;
-            color: white;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: 700;
-            margin-top: 10px;
-        }
-        .btn-danger {
-            background: #c62828;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .btn-match {
-            background: #2e7d32;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 700;
-            width: 100%;
-            margin-top: 8px;
-        }
-        .btn-match:disabled { background: #aaa; cursor: not-allowed; }
+    /* Bottom Left Info */
+    .video-info {
+      position: absolute; left: 12px; bottom: 78px; z-index: 20; max-width: 72%;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
+    .user-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .username { font-weight: bold; font-size: 16px; color: var(--yellow); }
+    .verified { background: #1da1f2; color: white; font-size: 10px; padding: 2px 5px; border-radius: 50%; }
+    .follow-btn {
+      background: var(--red); color: var(--white); border: none;
+      padding: 4px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .follow-btn.following { background: var(--white); color: var(--dark); }
+    .caption { font-size: 14px; line-height: 1.35; margin-bottom: 6px; }
+    .meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--yellow); }
 
-        .match-box {
-            background: #fff8e1;
-            border: 2px solid var(--accent-gold);
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 18px;
-        }
-        .check-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 600; font-size: 0.9rem; }
-        .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 62px; z-index: 30;
+      background: #0d0d0d; border-top: 2px solid var(--red);
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center;
+      font-size: 11px; cursor: pointer; color: #ddd; flex: 1;
+    }
+    .nav-item.active { color: var(--yellow); font-weight: bold; }
+    .nav-item .nav-icon { font-size: 20px; margin-bottom: 2px; }
+    .upload-btn {
+      background: linear-gradient(90deg, var(--red), var(--yellow));
+      color: var(--dark); font-size: 24px; font-weight: bold;
+      width: 48px; height: 34px; border-radius: 10px;
+      display: flex; justify-content: center; align-items: center;
+      box-shadow: 0 0 8px rgba(255,204,0,0.6); cursor: pointer;
+    }
 
-        .profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-        .profile-card {
-            background: white;
-            border-radius: 14px;
-            padding: 18px;
-            border: 1px solid var(--border);
-            border-top: 4px solid var(--accent-gold);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-        }
-        .profile-card h3 { color: var(--primary); margin-bottom: 4px; font-size: 1.15rem; }
-        .profile-meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 8px; }
-        .tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-        .badge {
-            display: inline-block;
-            background: #fce4ec;
-            color: var(--primary);
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 0.76rem;
-            font-weight: 700;
-        }
-        .badge-gold { background: #fff8e1; color: #7c5c00; border: 1px solid #ecd47a; }
+    /* Modals */
+    .modal {
+      display: none; position: fixed; bottom: 62px; left: 0; right: 0; height: 60vh;
+      background: var(--white); color: var(--dark); z-index: 40;
+      border-top-left-radius: 20px; border-top-right-radius: 20px;
+      flex-direction: column; border-top: 4px solid var(--red);
+      box-shadow: 0 -5px 25px rgba(0,0,0,0.6);
+    }
+    .modal.open { display: flex; }
+    .modal-header {
+      padding: 12px 16px; background: var(--yellow); color: var(--dark);
+      font-weight: bold; display: flex; justify-content: space-between; align-items: center;
+      border-top-left-radius: 16px; border-top-right-radius: 16px;
+    }
+    .close-btn { background: var(--red); color: var(--white); border: none; padding: 5px 12px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    .modal-body { flex: 1; padding: 15px; overflow-y: auto; font-size: 14px; }
+    .modal-footer { padding: 10px; display: flex; gap: 8px; border-top: 1px solid #ddd; background: #fafafa; }
+    .modal-footer input { flex: 1; padding: 10px 14px; border: 1.5px solid var(--red); border-radius: 25px; outline: none; }
+    .modal-footer button { background: var(--red); color: var(--white); border: none; padding: 10px 18px; border-radius: 25px; font-weight: bold; cursor: pointer; }
 
-        .photo-lock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-        .photo-box {
-            background: #f6ebf0;
-            border: 1.5px dashed var(--primary);
-            border-radius: 10px;
-            padding: 14px 6px;
-            text-align: center;
-            font-size: 0.76rem;
-            color: var(--primary);
-            font-weight: 700;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .preview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-        .preview-img {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            display: none;
-        }
-
-        .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
-        .plan-card { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 22px; text-align: center; }
-        .plan-card.vip { border-color: var(--accent-gold); background: #fffdf5; }
-        .price { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
-        .plan-card ul { list-style: none; text-align: left; margin: 15px 0; font-size: 0.9rem; }
-        .plan-card ul li { margin-bottom: 7px; }
-    </style>
+    /* Cards & Helpers */
+    .card { background: #f4f4f4; border-left: 4px solid var(--red); padding: 10px; margin-bottom: 10px; border-radius: 8px; }
+    .lang-btns { display: flex; gap: 6px; margin-top: 6px; }
+    .lang-btns button { background: var(--yellow); border: 1px solid var(--red); padding: 4px 9px; border-radius: 10px; font-size: 11px; cursor: pointer; font-weight: bold; }
+    .admin-btn { background: var(--red); color: var(--white); border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-right: 6px; margin-top: 6px; font-weight: bold; }
+    .effect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .effect-box { padding: 16px 6px; text-align: center; border-radius: 12px; border: 2px solid var(--red); font-weight: bold; cursor: pointer; font-size: 13px; }
+    #livePreview { width: 100%; height: 220px; background: #000; border-radius: 12px; object-fit: cover; margin-bottom: 10px; }
+  </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 
-<!-- Step 1: Singles Come Choose & Marry Modal (3 Languages) -->
-<div class="welcome-modal" id="welcomeStep1">
-    <div class="modal-box">
-        <div class="icon">💍❤️</div>
-        <h2>Gaa'ilaa / ትዳር</h2>
-        <div class="modal-lang-row">🟢 Afaan Oromoo: Singiloonni koottaa filadhaa fuudhaa!</div>
-        <div class="modal-lang-row">🟡 አማርኛ: ያላገባችሁ ኑ ምረጡ አግቡ!</div>
-        <div class="modal-lang-row">🔵 English: Singles, come choose and marry!</div>
-        <button class="btn-primary" style="margin-top:14px;" onclick="goToStep2()">Itti Fufi / ቀጥል / Continue ➔</button>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="live-badge" onclick="startLive()">🔴 LIVE</div>
+    <div class="tabs">
+      <span onclick="switchTab(this)">Following</span>
+      <span class="active" onclick="switchTab(this)">For You</span>
     </div>
-</div>
+    <div class="admin-icon-top" onclick="openModal('adminModal')">🛡️</div>
+  </div>
 
-<!-- Step 2: 100% Privacy & Submit Application Modal (3 Languages) -->
-<div class="welcome-modal" id="welcomeStep2" style="display:none;">
-    <div class="modal-box">
-        <div class="icon">🔒✅</div>
-        <h2>100% Iccitii / ምስጢር / Privacy</h2>
-        <div class="modal-lang-row">🟢 Afaan Oromoo: Iccitii keessan 100% ni eegna! Iyyaata keessan galchaa.</div>
-        <div class="modal-lang-row">🟡 አማርኛ: ምስጢርዎን 100% እንጠብቃለን! ማመልከቻዎን ያስገቡ።</div>
-        <div class="modal-lang-row">🔵 English: We protect your privacy 100%! Submit your application.</div>
-        <button class="btn-primary" style="margin-top:14px;" onclick="closeWelcome()">Tole, Seeni / እሺ፣ ግባ / OK, Enter</button>
+  <!-- Hidden Video Upload Input -->
+  <input type="file" id="videoUploader" accept="video/*" style="display:none" onchange="handleUpload(event)">
+
+  <!-- Scrollable Video Feed -->
+  <div class="video-feed" id="feed"></div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="closeAllModals()"><span class="nav-icon">🏠</span>Home</div>
+    <div class="nav-item" onclick="openModal('chatModal')"><span class="nav-icon">💬</span>Chat 3-Afaan</div>
+    <div class="nav-item" onclick="document.getElementById('videoUploader').click()">
+      <div class="upload-btn">+</div>
     </div>
-</div>
+    <div class="nav-item" onclick="openModal('effectModal')"><span class="nav-icon">✨</span>AI FX</div>
+    <div class="nav-item" onclick="openModal('adminModal')"><span class="nav-icon">🛡️</span>Admin</div>
+  </div>
 
-<header>
-    <div class="header-top">
-        <div class="brand">❤️ Gaa'ilaa / <span>ትዳር</span></div>
-        <div class="lang-switch">
-            <button id="btnOm" class="active" onclick="setLang('om')">Oromoo</button>
-            <button id="btnAm" onclick="setLang('am')">አማርኛ</button>
-            <button id="btnEn" onclick="setLang('en')">English</button>
-        </div>
+  <!-- COMMENT MODAL -->
+  <div class="modal" id="commentModal">
+    <div class="modal-header"><span id="commentTitle">Comments</span><button class="close-btn" onclick="closeAllModals()">X</button></div>
+    <div class="modal-body" id="commentList"></div>
+    <div class="modal-footer">
+      <input type="text" id="commentInput" placeholder="Yaada barreessi...">
+      <button onclick="addComment()">Ergi</button>
     </div>
-    <nav>
-        <button class="active-tab" onclick="showTab('home', this)" id="navHome">Kaadhimamtoota</button>
-        <button onclick="showTab('register', this)" id="navReg">Galmaa'i</button>
-        <button onclick="showTab('plans', this)" id="navPlans">Kaffaltii</button>
-        <button onclick="showTab('feedback', this)" id="navFeed">Yaada</button>
-        <button onclick="showTab('safety', this)" id="navSafety">Nageenyaa</button>
-        <button onclick="showTab('admin', this)" id="navAdmin">Admin 🔒</button>
-    </nav>
-</header>
+  </div>
 
-<div class="container">
-
-    <!-- 1. Home & Profiles -->
-    <div id="home" class="tab-section active">
-        <div class="hero">
-            <h1 id="heroTitle">Hiriyyaa jireenyaa keetii haala amansiisaa fi kabaja qabuun argadhu.</h1>
-            <p id="heroSub">Galmaa'i, ulagaa kee mallattoo ✓ tiin filadhu, suuraa guutuu 2 qopheessi.</p>
-            <button class="btn-gold" onclick="showTab('register', document.getElementById('navReg'))" id="heroBtn">Amma Galmaa'i (Bilisa)</button>
+  <!-- 3-LANGUAGE AI CHAT MODAL -->
+  <div class="modal" id="chatModal">
+    <div class="modal-header"><span>💬 Chat (Oromoo / አማርኛ / English)</span><button class="close-btn" onclick="closeAllModals()">X</button></div>
+    <div class="modal-body" id="chatList">
+      <div class="card">
+        <p id="msg0">Akkam jirta obboleessa koo? Baga gara M-Chat dhufte!</p>
+        <div class="lang-btns">
+          <button onclick="translateStatic('msg0', 'om')">Oromoo</button>
+          <button onclick="translateStatic('msg0', 'am')">አማርኛ</button>
+          <button onclick="translateStatic('msg0', 'en')">English</button>
         </div>
-
-        <div class="card">
-            <h2 id="filterTitle">🔍 Filannoo Barbaachaa (Filter)</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
-                <select id="filterGender" onchange="renderProfiles()">
-                    <option value="all" id="optAllG">Hunda (Saala)</option>
-                    <option value="Dhiira" id="optMale">Dhiira</option>
-                    <option value="Dubartii" id="optFemale">Dubartii</option>
-                </select>
-                <select id="filterReligion" onchange="renderProfiles()">
-                    <option value="all" id="optAllRel">Hunda (Amantii)</option>
-                    <option value="Protestantii" id="optProt">Protestantii</option>
-                    <option value="Ortodoksii" id="optOrth">Ortodoksii</option>
-                    <option value="Musilima" id="optMus">Musilima</option>
-                </select>
-                <input type="text" id="filterCity" placeholder="Biyya / Magaalaa..." oninput="renderProfiles()">
-            </div>
-        </div>
-
-        <div class="profile-grid" id="profilesContainer"></div>
+      </div>
     </div>
-
-    <!-- 2. Register Form (Ulagaa Mijataa ✓ Checkboxes) -->
-    <div id="register" class="tab-section">
-        <div class="card">
-            <h2 id="regTitle">📝 Unka Galmee fi Ulagaa Gaa'elaa</h2>
-            <form id="regForm" onsubmit="saveUser(event)">
-                <div class="form-group">
-                    <label class="field-lbl" id="lblName">Maqaa Guutuu</label>
-                    <input type="text" id="uName" required placeholder="Fkn: Caaltu Tolasaa">
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <div class="form-group">
-                        <label class="field-lbl" id="lblGender">Saala</label>
-                        <select id="uGender" required>
-                            <option value="Dubartii" id="regOptFemale">Dubartii</option>
-                            <option value="Dhiira" id="regOptMale">Dhiira</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="field-lbl" id="lblAge">Umrii</label>
-                        <input type="number" id="uAge" min="18" max="75" required placeholder="25">
-                    </div>
-                </div>
-
-                <!-- Amantii (Religion) -->
-                <div class="form-group">
-                    <label class="field-lbl" id="lblReligion">✝️☪️ Amantii (Mallattoo ✓ godhi)</label>
-                    <div class="chip-group">
-                        <label class="chip-option"><input type="radio" name="uReligion" value="Protestantii" required> <span id="relProt">Protestantii</span></label>
-                        <label class="chip-option"><input type="radio" name="uReligion" value="Ortodoksii"> <span id="relOrth">Ortodoksii</span></label>
-                        <label class="chip-option"><input type="radio" name="uReligion" value="Musilima"> <span id="relMus">Musilima</span></label>
-                    </div>
-                </div>
-
-                <!-- Dheerina (Height in meters) & Bilbila -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <div class="form-group">
-                        <label class="field-lbl" id="lblHeight">📏 Dheerina (Meetiiriin / m)</label>
-                        <input type="number" id="uHeight" step="0.01" min="1.20" max="2.30" required placeholder="Fkn: 1.72">
-                    </div>
-                    <div class="form-group">
-                        <label class="field-lbl" id="lblPhone">📞 Bilbila (Admin qofaaf mul'ata)</label>
-                        <input type="tel" id="uPhone" required placeholder="09...">
-                    </div>
-                </div>
-
-                <!-- Qaama / Dhaabbii (Body Type) -->
-                <div class="form-group">
-                    <label class="field-lbl" id="lblBody">👤 Dhaabbii Qaamaa (Mallattoo ✓ godhi)</label>
-                    <div class="chip-group">
-                        <label class="chip-option"><input type="radio" name="uBody" value="Furdaa" required> <span id="bodyFurdaa">Furdaa / Furdoo</span></label>
-                        <label class="chip-option"><input type="radio" name="uBody" value="Giddugaleessa"> <span id="bodyMid">Giddugaleessa / Giddugaleettii</span></label>
-                        <label class="chip-option"><input type="radio" name="uBody" value="Gabaabaa"> <span id="bodyShort">Gabaabaa / Gabaabduu</span></label>
-                        <label class="chip-option"><input type="radio" name="uBody" value="Qallaa"> <span id="bodySlim">Qallaa / Qalloo</span></label>
-                    </div>
-                </div>
-
-                <!-- Hojii (Job Type) -->
-                <div class="form-group">
-                    <label class="field-lbl" id="lblJob">💼 Hojii (Mallattoo ✓ godhi)</label>
-                    <div class="chip-group">
-                        <label class="chip-option"><input type="radio" name="uJob" value="Mootummaa" required> <span id="jobGov">Kan Mootummaa</span></label>
-                        <label class="chip-option"><input type="radio" name="uJob" value="Dhuunfaa"> <span id="jobPriv">Kan Dhuunfaa</span></label>
-                        <label class="chip-option"><input type="radio" name="uJob" value="Daldalaa"> <span id="jobBiz">Daldalaa / Daldaltuu</span></label>
-                    </div>
-                </div>
-
-                <!-- Biyya / Magaalaa -->
-                <div class="form-group">
-                    <label class="field-lbl" id="lblCity">📍 Biyya ykn Magaalaa</label>
-                    <input type="text" id="uCity" required placeholder="Fkn: Finfinnee, Adaamaa, Asallaa...">
-                </div>
-
-                <!-- Suuraa Guutuu 2 -->
-                <div class="form-group">
-                    <label class="field-lbl" id="lblPhotoFull1">🧍 Suuraa Guutuu 1ffaa (Full Body Photo 1)</label>
-                    <input type="file" id="uPhotoFull1" accept="image/*" required onchange="previewFile(this, 'prevFull1')">
-                </div>
-                <div class="form-group">
-                    <label class="field-lbl" id="lblPhotoFull2">🧍 Suuraa Guutuu 2ffaa (Full Body Photo 2)</label>
-                    <input type="file" id="uPhotoFull2" accept="image/*" required onchange="previewFile(this, 'prevFull2')">
-                </div>
-                <div class="preview-row">
-                    <img id="prevFull1" class="preview-img" alt="Full Photo 1" oncontextmenu="return false;" draggable="false">
-                    <img id="prevFull2" class="preview-img" alt="Full Photo 2" oncontextmenu="return false;" draggable="false">
-                </div>
-
-                <div class="form-group" style="margin-top:12px;">
-                    <label class="field-lbl" id="lblBio">Waa'ee kee fi ulaagaa hiriyyaa irraa barbaaddu</label>
-                    <textarea id="uBio" rows="3" required></textarea>
-                </div>
-                <button type="submit" class="btn-primary" id="btnSaveUser">Galmee Fixi & Telegram'n Ergi</button>
-            </form>
-        </div>
+    <div class="modal-footer">
+      <input type="text" id="chatInput" placeholder="Ergaa barreessi...">
+      <button onclick="sendChat()">Ergi</button>
     </div>
+  </div>
 
-    <!-- 3. Plans -->
-    <div id="plans" class="tab-section">
-        <div class="plan-grid">
-            <div class="plan-card">
-                <h3 id="freePlanTitle">Bilisa (Free)</h3>
-                <div class="price">0 ETB</div>
-                <ul>
-                    <li id="freeL1">✅ Galmaa'uu fi ulagaa guutuu</li>
-                    <li id="freeL2">✅ Maqaa, amantii fi magaalaa ilaaluu</li>
-                    <li id="freeL3">❌ Suuraa Telegram irraa ilaaluu</li>
-                </ul>
-                <button class="btn-primary" style="background:#888;" id="freePlanBtn" onclick="showTab('register', document.getElementById('navReg'))">Bilisaan Galmaa'i</button>
-            </div>
-            <div class="plan-card vip">
-                <h3 id="vipPlanTitle">👑 VIP (Ji'a 1)</h3>
-                <div class="price">300 ETB</div>
-                <ul>
-                    <li id="vipL1">✅ Hunda kan bilisaa keessa jiru</li>
-                    <li id="vipL2">✅ Suuraa guutuu 2 Telegram irraa ilaaluu</li>
-                    <li id="vipL3">✅ Yoo lamaan keessan wal filattan bilbila argattu</li>
-                </ul>
-                <button class="btn-gold" style="width:100%;" id="vipPlanBtn" onclick="payTelebirr()">Telebirr'n Kaffali (300 ETB)</button>
-            </div>
-        </div>
-        <div class="card" style="margin-top:15px;">
-            <h2 id="payBoxTitle">Akkaataa Kaffaltii (Telebirr)</h2>
-            <p id="payBoxDesc">Suuraa karaa Telegram ilaaluuf fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram irratti nuuf ergaa.</p>
-            <a class="btn-tg" id="tgBtn" href="https://t.me/+251713631074" target="_blank">✈️ Suuraa Telegram irraa ilaali (+251713631074)</a>
-        </div>
+  <!-- AI BACKGROUND & FILTER MODAL -->
+  <div class="modal" id="effectModal">
+    <div class="modal-header"><span>✨ AI Background & Filters</span><button class="close-btn" onclick="closeAllModals()">X</button></div>
+    <div class="modal-body">
+      <p style="margin-bottom:12px;">Filterii viidiyoo irratti hojjetu filadhu:</p>
+      <div class="effect-grid">
+        <div class="effect-box" style="background:#fff;" onclick="applyFilter('none')">Normal</div>
+        <div class="effect-box" style="background:linear-gradient(135deg,#e60000,#ffcc00); color:#fff;" onclick="applyFilter('contrast(1.3) saturate(1.6)')">Diimaa-Keelloo</div>
+        <div class="effect-box" style="background:#222; color:#fff;" onclick="applyFilter('grayscale(100%)')">Gurraacha-Adii</div>
+        <div class="effect-box" style="background:#ffe0b2;" onclick="applyFilter('sepia(80%)')">AI Warm</div>
+        <div class="effect-box" style="background:#e3f2fd;" onclick="applyFilter('brightness(1.25) contrast(1.1)')">AI Bright</div>
+        <div class="effect-box" style="background:#f3e5f5;" onclick="applyFilter('hue-rotate(90deg)')">AI Neon</div>
+      </div>
     </div>
+  </div>
 
-    <!-- 4. Feedback / Yaada -->
-    <div id="feedback" class="tab-section">
-        <div class="card">
-            <h2 id="feedTitle">Yaada / Komii / Gaaffii Keessan Barreessaa</h2>
-            <form onsubmit="sendFeedback(event)">
-                <div class="form-group">
-                    <label class="field-lbl" id="lblFeedName">Maqaa (Dirqama miti)</label>
-                    <input type="text" id="fName" placeholder="Maqaa kee...">
-                </div>
-                <div class="form-group">
-                    <label class="field-lbl" id="lblFeedMsg">Yaada Kee</label>
-                    <textarea id="fMsg" rows="4" required placeholder="Yaada kee asitti barreessi..."></textarea>
-                </div>
-                <button type="submit" class="btn-primary" id="btnSendFeed">Yaada Gara Telegram Ergi</button>
-            </form>
-        </div>
+  <!-- LIVE STREAM MODAL -->
+  <div class="modal" id="liveModal">
+    <div class="modal-header"><span>🔴 M-Chat LIVE (Camera)</span><button class="close-btn" onclick="stopLive()">Cufi</button></div>
+    <div class="modal-body">
+      <video id="livePreview" autoplay playsinline muted></video>
+      <p id="liveStatus" style="font-weight:bold; color:var(--red);">Kaameeraan qophaa'aa jira...</p>
     </div>
+  </div>
 
-    <!-- 5. Safety -->
-    <div id="safety" class="tab-section">
-        <div class="card">
-            <h2 id="safetyTitle">Nageenyaa fi Seera (100% Privacy)</h2>
-            <ul style="margin-left: 20px; line-height: 1.9;">
-                <li id="safeL1">Iccitii fi odeeffannoon keessan 100% ni eegama.</li>
-                <li id="safeL2">Namoonni umriin isaanii waggaa 18 gadi ta'e galmaa'uu hin danda'an.</li>
-                <li id="safeL3">Lakkoofsi bilbilaa Admin qofaaf mul'ata. Isheenis innis yoo wal filatan qofa (Mutual Match) wal qunnamu.</li>
-            </ul>
-        </div>
-    </div>
+  <!-- ADMIN PANEL CONTROL MODAL -->
+  <div class="modal" id="adminModal">
+    <div class="modal-header"><span>🛡️ Admin Panel Control</span><button class="close-btn" onclick="closeAllModals()">X</button></div>
+    <div class="modal-body" id="adminBody"></div>
+  </div>
 
-    <!-- 6. Admin Control Panel -->
-    <div id="admin" class="tab-section">
-        <div class="card" id="adminLoginBox">
-            <h2 id="admLoginTitle">🔒 Admin Panel (Bakka To'annoo)</h2>
-            <div class="form-group">
-                <label class="field-lbl" id="admPassLbl">Password galchi (Default: 1234)</label>
-                <input type="password" id="adminPass" placeholder="****">
-            </div>
-            <button class="btn-primary" id="admLoginBtn" onclick="loginAdmin()">Seeni (Login)</button>
-        </div>
-
-        <div class="card" id="adminDashboard" style="display:none;">
-            <h2 id="admDashTitle">⚙️ To'annoo Marsariitii (Dashboard)</h2>
-
-            <div class="match-box">
-                <h3 style="color:var(--primary); margin-bottom:8px;" id="admMatchTitle">🤝 Mirkaneessa Wal-filannoo (Mutual Match)</h3>
-                <p style="font-size:0.85rem; margin-bottom:10px;" id="admMatchSub">Lamaan isaanii yoo wal filatan qofa bilbila walii erguu dandeessa:</p>
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
-                    <div>
-                        <label class="field-lbl" id="admUserALbl">Nama 1ffaa (Fkn: Ishee)</label>
-                        <select id="matchUserA"></select>
-                    </div>
-                    <div>
-                        <label class="field-lbl" id="admUserBLbl">Nama 2ffaa (Fkn: Isa)</label>
-                        <select id="matchUserB"></select>
-                    </div>
-                </div>
-                <div class="check-row">
-                    <input type="checkbox" id="chkA" onchange="checkMutualMatch()">
-                    <label for="chkA" id="admChkALbl">✅ Namni 1ffaan (Isheen) filatteetti / hayyamteetti</label>
-                </div>
-                <div class="check-row">
-                    <input type="checkbox" id="chkB" onchange="checkMutualMatch()">
-                    <label for="chkB" id="admChkBLbl">✅ Namni 2ffaan (Inni) filateera / hayyameera</label>
-                </div>
-                <button class="btn-match" id="btnMutualMatch" disabled onclick="executeMutualMatch()">
-                    🔒 Lamaan isaanii wal filachuu qabu
-                </button>
-            </div>
-
-            <p style="margin-bottom:10px;"><span id="admCountLbl">Waliigala kaadhimamtootaa</span>: <strong id="adminCount">0</strong></p>
-            <div id="adminList"></div>
-            <button class="btn-danger" style="margin-top:15px;" id="admLogoutBtn" onclick="logoutAdmin()">Ba'i (Logout)</button>
-        </div>
-    </div>
-
-</div>
-
-<script>
-    const ADMIN_TG = "251713631074";
-    const ADMIN_PASSWORD = "1234";
-
-    const labelsMap = {
-        gender: {
-            om: { Dhiira: "Dhiira", Dubartii: "Dubartii" },
-            am: { Dhiira: "ወንድ", Dubartii: "ሴት" },
-            en: { Dhiira: "Male", Dubartii: "Female" }
-        },
-        religion: {
-            om: { Protestantii: "Protestantii", Ortodoksii: "Ortodoksii", Musilima: "Musilima" },
-            am: { Protestantii: "ፕሮቴስታንት", Ortodoksii: "ኦርቶዶክስ", Musilima: "ሙስሊም" },
-            en: { Protestantii: "Protestant", Ortodoksii: "Orthodox", Musilima: "Muslim" }
-        },
-        body: {
-            om: { Furdaa: "Furdaa/Furdoo", Giddugaleessa: "Giddugaleessa", Gabaabaa: "Gabaabaa/Gabaabduu", Qallaa: "Qallaa/Qalloo" },
-            am: { Furdaa: "ወፍራም", Giddugaleessa: "መካከለኛ", Gabaabaa: "አጭር", Qallaa: "ቀጭን" },
-            en: { Furdaa: "Heavy", Giddugaleessa: "Average", Gabaabaa: "Short", Qallaa: "Slim" }
-        },
-        job: {
-            om: { Mootummaa: "Mootummaa", Dhuunfaa: "Dhuunfaa", Daldalaa: "Daldalaa" },
-            am: { Mootummaa: "የመንግስት", Dhuunfaa: "የግል", Daldalaa: "ነጋዴ" },
-            en: { Mootummaa: "Government", Dhuunfaa: "Private", Daldalaa: "Business" }
-        }
-    };
-
-    const texts = {
-        om: {
-            navHome: "Kaadhimamtoota", navReg: "Galmaa'i", navPlans: "Kaffaltii", navFeed: "Yaada", navSafety: "Nageenyaa",
-            heroTitle: "Hiriyyaa jireenyaa keetii haala amansiisaa fi kabaja qabuun argadhu.",
-            heroSub: "Galmaa'i, ulagaa kee mallattoo ✓ tiin filadhu, suuraa guutuu 2 qopheessi.",
-            heroBtn: "Amma Galmaa'i (Bilisa)", filterTitle: "🔍 Filannoo Barbaachaa (Filter)",
-            optAllG: "Hunda (Saala)", optMale: "Dhiira", optFemale: "Dubartii",
-            optAllRel: "Hunda (Amantii)", optProt: "Protestantii", optOrth: "Ortodoksii", optMus: "Musilima",
-            cityPlaceholder: "Biyya / Magaalaa...",
-            photoFull1Lock: "🔒 Suuraa Guutuu 1\n(Telegram VIP 300)", photoFull2Lock: "🔒 Suuraa Guutuu 2\n(Telegram VIP 300)",
-            connectBtn: "Filadhu (Yoo wal filattan bilbila argattu)",
-            regTitle: "📝 Unka Galmee fi Ulagaa Gaa'elaa", lblName: "Maqaa Guutuu", phName: "Fkn: Caaltu Tolasaa",
-            lblGender: "Saala", lblAge: "Umrii", lblReligion: "✝️☪️ Amantii (Mallattoo ✓ godhi)",
-            lblHeight: "📏 Dheerina (Meetiiriin / m)", lblPhone: "📞 Bilbila (Admin qofaaf mul'ata)",
-            lblBody: "👤 Dhaabbii Qaamaa (Mallattoo ✓ godhi)",
-            bodyFurdaa: "Furdaa / Furdoo", bodyMid: "Giddugaleessa / Giddugaleettii", bodyShort: "Gabaabaa / Gabaabduu", bodySlim: "Qallaa / Qalloo",
-            lblJob: "💼 Hojii (Mallattoo ✓ godhi)", jobGov: "Kan Mootummaa", jobPriv: "Kan Dhuunfaa", jobBiz: "Daldalaa / Daldaltuu",
-            lblCity: "📍 Biyya ykn Magaalaa", phCity: "Fkn: Finfinnee, Adaamaa, Asallaa...",
-            lblPhotoFull1: "🧍 Suuraa Guutuu 1ffaa (Full Body Photo 1)", lblPhotoFull2: "🧍 Suuraa Guutuu 2ffaa (Full Body Photo 2)",
-            lblBio: "Waa'ee kee fi ulaagaa hiriyyaa irraa barbaaddu", btnSaveUser: "Galmee Fixi & Telegram'n Ergi",
-            freePlanTitle: "Bilisa (Free)", freeL1: "✅ Galmaa'uu fi ulagaa guutuu", freeL2: "✅ Maqaa, amantii fi magaalaa ilaaluu", freeL3: "❌ Suuraa Telegram irraa ilaaluu",
-            freePlanBtn: "Bilisaan Galmaa'i", vipPlanTitle: "👑 VIP (Ji'a 1)", vipL1: "✅ Hunda kan bilisaa keessa jiru", vipL2: "✅ Suuraa guutuu 2 Telegram irraa ilaaluu",
-            vipL3: "✅ Yoo lamaan keessan wal filattan bilbila argattu", vipPlanBtn: "Telebirr'n Kaffali (300 ETB)",
-            payBoxTitle: "Akkaataa Kaffaltii (Telebirr)",
-            payBoxDesc: "Suuraa karaa Telegram ilaaluuf fi filachuuf karaa <strong>Telebirr: 0988267151</strong> irratti <strong>300 ETB</strong> ergaatii, ergaa mirkaneessaa (Transaction ID) Telegram irratti nuuf ergaa.",
-            tgBtn: "✈️ Suuraa Telegram irraa ilaali (+251713631074)",
-            feedTitle: "Yaada / Komii / Gaaffii Keessan Barreessaa", lblFeedName: "Maqaa (Dirqama miti)", phFeedName: "Maqaa kee...",
-            lblFeedMsg: "Yaada Kee", phFeedMsg: "Yaada kee asitti barreessi...", btnSendFeed: "Yaada Gara Telegram Ergi",
-            safetyTitle: "Nageenyaa fi Seera (100% Privacy)", safeL1: "Iccitii fi odeeffannoon keessan 100% ni eegama.", safeL2: "Namoonni umriin isaanii waggaa 18 gadi ta'e galmaa'uu hin danda'an.",
-            safeL3: "Lakkoofsi bilbilaa Admin qofaaf mul'ata. Isheenis innis yoo wal filatan qofa (Mutual Match) wal qunnamu.",
-            admLoginTitle: "🔒 Admin Panel (Bakka To'annoo)", admPassLbl: "Password galchi (Default: 1234)", admLoginBtn: "Seeni (Login)",
-            admDashTitle: "⚙️ To'annoo Marsariitii (Dashboard)", admMatchTitle: "🤝 Mirkaneessa Wal-filannoo (Mutual Match)",
-            admMatchSub: "Lamaan isaanii yoo wal filatan qofa bilbila walii erguu dandeessa:",
-            admUserALbl: "Nama 1ffaa (Fkn: Ishee)", admUserBLbl: "Nama 2ffaa (Fkn: Isa)",
-            admChkALbl: "✅ Namni 1ffaan (Isheen) filatteetti / hayyamteetti", admChkBLbl: "✅ Namni 2ffaan (Inni) filateera / hayyameera",
-            admMatchLocked: "🔒 Lamaan isaanii wal filachuu qabu", admMatchReady: "🎉 Lamaan isaanii Wal-qunnamsiisi (Match!)",
-            admCountLbl: "Waliigala kaadhimamtootaa", admLogoutBtn: "Ba'i (Logout)", admDeleteBtn: "Haqi",
-            savedMsg: "Galmeen kee milkiin kuufameera! Amma Telegram irratti siif banama. Maaloo suuraa guutuu 2 nuuf ergi.",
-            vipAlert: "Filannoon kee gara Admin ergama. Isheenis innis yoo wal filattan qofa bilbila walii argattu."
-        },
-        am: {
-            navHome: "እጩዎች", navReg: "ይመዝገቡ", navPlans: "ክፍያ", navFeed: "አስተያየት", navSafety: "ደህንነት",
-            heroTitle: "የትዳር አጋርዎን በታማኝነት እና በክብር ያግኙ።",
-            heroSub: "ይመዝገቡ፣ መስፈርትዎን በ ✓ ምልክት ይምረጡ፣ 2 ሙሉ ፎቶዎችዎን ያዘጋጁ።",
-            heroBtn: "አሁኑኑ ይመዝገቡ (ነጻ)", filterTitle: "🔍 የፍለጋ ማጣሪያ",
-            optAllG: "ሁሉም (ጾታ)", optMale: "ወንድ", optFemale: "ሴት",
-            optAllRel: "ሁሉም (እምነት)", optProt: "ፕሮቴስታንት", optOrth: "ኦርቶዶክስ", optMus: "ሙስሊም",
-            cityPlaceholder: "ሀገር / ከተማ...",
-            photoFull1Lock: "🔒 ሙሉ ፎቶ 1\n(Telegram VIP 300)", photoFull2Lock: "🔒 ሙሉ ፎቶ 2\n(Telegram VIP 300)",
-            connectBtn: "ይምረጡ (ሁለታችሁም ከተመራረጣችሁ ስልክ ታገኛላችሁ)",
-            regTitle: "📝 የትዳር ምዝገባ እና መስፈርት ቅጽ", lblName: "ሙሉ ስም", phName: "ምሳሌ: ጫልቱ ቶለሳ",
-            lblGender: "ጾታ", lblAge: "ዕድሜ", lblReligion: "✝️☪️ እምነት (✓ ምልክት ያድርጉ)",
-            lblHeight: "📏 ቁመት (በሜትር / m)", lblPhone: "📞 ስልክ ቁጥር (ለAdmin ብቻ የሚታይ)",
-            lblBody: "👤 የሰውነት አቋም (✓ ምልክት ያድርጉ)",
-            bodyFurdaa: "ወፍራም", bodyMid: "መካከለኛ", bodyShort: "አጭር", bodySlim: "ቀጭን",
-            lblJob: "💼 ሥራ (✓ ምልክት ያድርጉ)", jobGov: "የመንግስት", jobPriv: "የግል", jobBiz: "ነጋዴ",
-            lblCity: "📍 ሀገር ወይም ከተማ", phCity: "ምሳሌ: አዲስ አበባ፣ አዳማ፣ አሰላ...",
-            lblPhotoFull1: "🧍 ሙሉ ፎቶ 1ኛ (Full Body Photo 1)", lblPhotoFull2: "🧍 ሙሉ ፎቶ 2ኛ (Full Body Photo 2)",
-            lblBio: "ስለራስዎ እና ከትዳር አጋርዎ የሚፈልጉትን ይግለጹ", btnSaveUser: "ምዝገባውን ጨርስ & በTelegram ላክ",
-            freePlanTitle: "ነጻ (Free)", freeL1: "✅ መመዝገብ እና መስፈርት መሙላት", freeL2: "✅ ስም፣ እምነት እና ከተማ መመልከት", freeL3: "❌ ፎቶ በTelegram ማየት",
-            freePlanBtn: "በነጻ ይመዝገቡ", vipPlanTitle: "👑 VIP (ለ1 ወር)", vipL1: "✅ በነጻው ውስጥ ያሉት ሁሉም", vipL2: "✅ 2 ሙሉ ፎቶዎችን በTelegram ማየት",
-            vipL3: "✅ ሁለታችሁም ከተመራረጣችሁ ስልክ ቁጥር ታገኛላችሁ", vipPlanBtn: "በTelebirr ይክፈሉ (300 ETB)",
-            payBoxTitle: "የክፍያ መንገድ (Telebirr)",
-            payBoxDesc: "ፎቶ በTelegram ለማየት እና ለመምረጥ በ <strong>Telebirr: 0988267151</strong> ላይ <strong>300 ETB</strong> ይላኩና የማረጋገጫ መልዕክቱን በTelegram ይላኩልን።",
-            tgBtn: "✈️ ፎቶ በTelegram ይመልከቱ (+251713631074)",
-            feedTitle: "አስተያየትዎን / ጥያቄዎን እዚህ ይጻፉ", lblFeedName: "ስም (አማራጭ)", phFeedName: "ስምዎ...",
-            lblFeedMsg: "አስተያየትዎ", phFeedMsg: "አስተያየትዎን እዚህ ይጻፉ...", btnSendFeed: "አስተያየቱን በTelegram ላክ",
-            safetyTitle: "ደህንነት እና ህግ (100% Privacy)", safeL1: "ምስጢርዎን እና መረጃዎን 100% እንጠብቃለን።", safeL2: "ዕድሜያቸው ከ18 ዓመት በታች የሆኑ ሰዎች መመዝገብ አይችሉም።",
-            safeL3: "ስልክ ቁጥር ለAdmin ብቻ ይታያል። ሁለቱም ከተመራረጡ ብቻ ይገናኛሉ።",
-            admLoginTitle: "🔒 Admin Panel (የቁጥጥር ክፍል)", admPassLbl: "የይለፍ ቃል ያስገቡ (Default: 1234)", admLoginBtn: "ግባ (Login)",
-            admDashTitle: "⚙️ የድረ-ገጽ ቁጥጥር (Dashboard)", admMatchTitle: "🤝 የጋራ ምርጫ ማረጋገጫ (Mutual Match)",
-            admMatchSub: "ሁለቱም ከተመራረጡ ብቻ ስልክ ቁጥር መለዋወጥ ይችላሉ፡",
-            admUserALbl: "1ኛ ሰው (ምሳሌ: እሷ)", admUserBLbl: "2ኛ ሰው (ምሳሌ: እሱ)",
-            admChkALbl: "✅ 1ኛዋ (እሷ) መርጣለች / ፈቅዳለች", admChkBLbl: "✅ 2ኛው (እሱ) መርጧል / ፈቅዷል",
-            admMatchLocked: "🔒 ሁለቱም መመራረጥ አለባቸው", admMatchReady: "🎉 ሁለቱንም አገናኝ (Match!)",
-            admCountLbl: "ጠቅላላ እጩዎች", admLogoutBtn: "ውጣ (Logout)", admDeleteBtn: "ሰርዝ",
-            savedMsg: "ምዝገባዎ በተሳካ ሁኔታ ተቀምጧል! አሁን በTelegram ይከፈታል። እባክዎ 2 ሙሉ ፎቶዎችዎን ይላኩልን።",
-            vipAlert: "ምርጫዎ ወደ Admin ይላካል። እሷም እሱም ከተመራረጡ ብቻ ስልክ ቁጥር ታገኛላችሁ።"
-        },
-        en: {
-            navHome: "Profiles", navReg: "Register", navPlans: "Plans", navFeed: "Feedback", navSafety: "Privacy",
-            heroTitle: "Find your life partner safely and respectfully.",
-            heroSub: "Register, check your preferences with ✓, and prepare 2 full body photos.",
-            heroBtn: "Register Now (Free)", filterTitle: "🔍 Search Filter",
-            optAllG: "All (Gender)", optMale: "Male", optFemale: "Female",
-            optAllRel: "All (Religion)", optProt: "Protestant", optOrth: "Orthodox", optMus: "Muslim",
-            cityPlaceholder: "Country / City...",
-            photoFull1Lock: "🔒 Full Photo 1\n(Telegram VIP 300)", photoFull2Lock: "🔒 Full Photo 2\n(Telegram VIP 300)",
-            connectBtn: "Select (Mutual Match Only)",
-            regTitle: "📝 Registration & Criteria Form", lblName: "Full Name", phName: "e.g. Chaltu Tolasa",
-            lblGender: "Gender", lblAge: "Age", lblReligion: "✝️☪️ Religion (Check ✓)",
-            lblHeight: "📏 Height (in meters / m)", lblPhone: "📞 Phone (Visible to Admin only)",
-            lblBody: "👤 Body Type (Check ✓)",
-            bodyFurdaa: "Heavy", bodyMid: "Average", bodyShort: "Short", bodySlim: "Slim",
-            lblJob: "💼 Job Type (Check ✓)", jobGov: "Government", jobPriv: "Private", jobBiz: "Business",
-            lblCity: "📍 Country or City", phCity: "e.g. Addis Ababa, Adama, Asella...",
-            lblPhotoFull1: "🧍 Full Body Photo 1", lblPhotoFull2: "🧍 Full Body Photo 2",
-            lblBio: "About you and what you seek in a partner", btnSaveUser: "Finish & Send via Telegram",
-            freePlanTitle: "Free Plan", freeL1: "✅ Register & fill criteria", freeL2: "✅ Browse names, religion & city", freeL3: "❌ View photos on Telegram",
-            freePlanBtn: "Register Free", vipPlanTitle: "👑 VIP (1 Month)", vipL1: "✅ Everything in Free", vipL2: "✅ View 2 full photos on Telegram",
-            vipL3: "✅ Get phone number on mutual match", vipPlanBtn: "Pay via Telebirr (300 ETB)",
-            payBoxTitle: "Payment Instructions (Telebirr)",
-            payBoxDesc: "To view photos on Telegram, send <strong>300 ETB</strong> to <strong>Telebirr: 0988267151</strong> and send your Transaction ID via Telegram.",
-            tgBtn: "✈️ View Photos on Telegram (+251713631074)",
-            feedTitle: "Write Your Feedback / Comment / Question", lblFeedName: "Name (Optional)", phFeedName: "Your name...",
-            lblFeedMsg: "Your Feedback", phFeedMsg: "Write your feedback here...", btnSendFeed: "Send Feedback to Telegram",
-            safetyTitle: "Safety & Privacy (100% Safe)", safeL1: "We protect your privacy and information 100%.", safeL2: "Users under 18 years old are not allowed.",
-            safeL3: "Phone numbers are visible only to Admin. Shared only on a mutual match.",
-            admLoginTitle: "🔒 Admin Panel", admPassLbl: "Enter password (Default: 1234)", admLoginBtn: "Login",
-            admDashTitle: "⚙️ Admin Dashboard", admMatchTitle: "🤝 Mutual Match Verification",
-            admMatchSub: "Share phone numbers only when both agree:",
-            admUserALbl: "Person 1 (e.g. Her)", admUserBLbl: "Person 2 (e.g. Him)",
-            admChkALbl: "✅ Person 1 agreed / selected", admChkBLbl: "✅ Person 2 agreed / selected",
-            admMatchLocked: "🔒 Both must select each other", admMatchReady: "🎉 Connect Both (Match!)",
-            admCountLbl: "Total candidates", admLogoutBtn: "Logout", admDeleteBtn: "Delete",
-            savedMsg: "Registration saved! Telegram will open now. Please send your 2 full body photos there.",
-            vipAlert: "Your choice is sent to Admin. Numbers are shared only on a mutual match."
-        }
-    };
-
-    let currentLang = 'om';
-
-    let profiles = JSON.parse(localStorage.getItem('gaailaaProfiles')) || [
-        {
-            name: { om: "Daraartuu T.", am: "ደራርቱ ተ.", en: "Derartu T." },
-            gender: "Dubartii", age: 25, religion: "Protestantii", height: "1.65", body: "Giddugaleessa", job: "Mootummaa",
-            city: { om: "Finfinnee", am: "አዲስ አበባ", en: "Addis Ababa" }, phone: "0911000000",
-            bio: { om: "Nama amala gaarii fi kaayyoo gaa'elaa qabu barbaada.", am: "ጥሩ ጠባይ ያለውና ለትዳር ዝግጁ የሆነ ሰው እፈልጋለሁ።", en: "Looking for a kind-hearted person ready for marriage." }
-        },
-        {
-            name: { om: "Kadir M.", am: "ከድር መ.", en: "Kadir M." },
-            gender: "Dhiira", age: 29, religion: "Musilima", height: "1.78", body: "Qallaa", job: "Daldalaa",
-            city: { om: "Adaamaa", am: "አዳማ", en: "Adama" }, phone: "0922000000",
-            bio: { om: "Hiriyyaa jireenyaa amanamtuu fi kabaja qabdu waliin bultii ijaaruu barbaada.", am: "ታማኝና አክባሪ የሆነች የትዳር አጋር ጋር ሕይወት መመሥረት እፈልጋለሁ።", en: "Looking to build a life with a loyal and respectful partner." }
-        }
+  <script>
+    let videos = [
+      {
+        id: 1,
+        user: "@oromia_star",
+        verified: true,
+        caption: "Baga gara M-Chat dhuftan! Appii 100% TikTok fakkaatu 🔥 #MChat #Oromia",
+        music: "M-Chat Sound - Original",
+        likes: 1245,
+        liked: false,
+        views: 5420,
+        followState: 0, // 0: Follow, 1: Following, 2: Follow Back
+        comments: [
+          { user: "@chala", text: "Baay'ee bareedaa dha!" },
+          { user: "@sara", text: "Appiin kun dhuguma TikTok fakkaata!" }
+        ],
+        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+      },
+      {
+        id: 2,
+        user: "@arsi_creator",
+        verified: false,
+        caption: "Viidiyoo lammaffaa! Screen lama tuqi (Tap-Tap) ❤️ #Ethiopia",
+        music: "Geerarsa Remix",
+        likes: 890,
+        liked: false,
+        views: 3120,
+        followState: 2,
+        comments: [
+          { user: "@tolasa", text: "Hojii gaarii!" }
+        ],
+        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+      }
     ];
 
-    function getText(val) {
-        if (typeof val === 'object' && val !== null) return val[currentLang] || val.om || '';
-        return val || '';
+    let activeVideoId = 1;
+    let currentFilter = 'none';
+    let liveStream = null;
+
+    function renderFeed() {
+      const feed = document.getElementById('feed');
+      feed.innerHTML = '';
+      videos.forEach(v => {
+        const slide = document.createElement('div');
+        slide.className = 'video-slide';
+        slide.dataset.id = v.id;
+        slide.ondblclick = (e) => tapLike(e, v.id);
+
+        const fText = v.followState === 0 ? 'Follow' : v.followState === 1 ? 'Following' : 'Follow Back';
+        const fClass = v.followState === 1 ? 'follow-btn following' : 'follow-btn';
+
+        slide.innerHTML = `
+          <video src="${v.url}" loop playsinline muted autoplay style="filter:${currentFilter}" onclick="togglePlay(this)"></video>
+          <div class="video-gradient"></div>
+
+          <div class="actions">
+            <div class="profile-avatar">
+              ${v.user.charAt(1).toUpperCase()}
+              <div class="profile-plus" onclick="toggleFollow(${v.id})">${v.followState === 1 ? '✓' : '+'}</div>
+            </div>
+            <div class="action-btn" onclick="toggleLike(${v.id})">
+              <div class="icon ${v.liked ? 'liked' : ''}">❤️</div>
+              <span>${v.likes}</span>
+            </div>
+            <div class="action-btn" onclick="openComments(${v.id})">
+              <div class="icon">💬</div>
+              <span>${v.comments.length}</span>
+            </div>
+            <div class="action-btn" onclick="shareVideo(${v.id})">
+              <div class="icon">↗️</div>
+              <span>Share</span>
+            </div>
+            <div class="action-btn" onclick="openModal('effectModal')">
+              <div class="icon">✨</div>
+              <span>AI FX</span>
+            </div>
+            <div class="music-disc">🎵</div>
+          </div>
+
+          <div class="video-info">
+            <div class="user-row">
+              <span class="username">${v.user}</span>
+              ${v.verified ? '<span class="verified">✓</span>' : ''}
+              <button class="${fClass}" onclick="toggleFollow(${v.id})">${fText}</button>
+            </div>
+            <div class="caption">${v.caption}</div>
+            <div class="meta">
+              <span>🎵 ${v.music}</span>
+              <span>👁️ ${v.views} Views</span>
+            </div>
+          </div>
+        `;
+        feed.appendChild(slide);
+      });
     }
 
-    function goToStep2() {
-        document.getElementById('welcomeStep1').style.display = 'none';
-        document.getElementById('welcomeStep2').style.display = 'flex';
-    }
-    function closeWelcome() {
-        document.getElementById('welcomeStep2').style.display = 'none';
+    function togglePlay(vid) {
+      if (vid.paused) vid.play(); else vid.pause();
     }
 
-    function previewFile(input, imgId) {
-        const img = document.getElementById(imgId);
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) { img.src = e.target.result; img.style.display = 'block'; };
-            reader.readAsDataURL(input.files[0]);
-        }
+    function toggleLike(id) {
+      const v = videos.find(x => x.id === id);
+      v.liked = !v.liked;
+      v.likes += v.liked ? 1 : -1;
+      renderFeed();
     }
 
-    function setLang(lang) {
-        currentLang = lang;
-        const t = texts[lang];
-
-        document.getElementById('navHome').innerText = t.navHome;
-        document.getElementById('navReg').innerText = t.navReg;
-        document.getElementById('navPlans').innerText = t.navPlans;
-        document.getElementById('navFeed').innerText = t.navFeed;
-        document.getElementById('navSafety').innerText = t.navSafety;
-        document.getElementById('heroTitle').innerText = t.heroTitle;
-        document.getElementById('heroSub').innerText = t.heroSub;
-        document.getElementById('heroBtn').innerText = t.heroBtn;
-        document.getElementById('filterTitle').innerText = t.filterTitle;
-        document.getElementById('optAllG').innerText = t.optAllG;
-        document.getElementById('optMale').innerText = t.optMale;
-        document.getElementById('optFemale').innerText = t.optFemale;
-        document.getElementById('optAllRel').innerText = t.optAllRel;
-        document.getElementById('optProt').innerText = t.optProt;
-        document.getElementById('optOrth').innerText = t.optOrth;
-        document.getElementById('optMus').innerText = t.optMus;
-        document.getElementById('filterCity').placeholder = t.cityPlaceholder;
-
-        document.getElementById('regTitle').innerText = t.regTitle;
-        document.getElementById('lblName').innerText = t.lblName;
-        document.getElementById('uName').placeholder = t.phName;
-        document.getElementById('lblGender').innerText = t.lblGender;
-        document.getElementById('regOptFemale').innerText = t.optFemale;
-        document.getElementById('regOptMale').innerText = t.optMale;
-        document.getElementById('lblAge').innerText = t.lblAge;
-        document.getElementById('lblReligion').innerText = t.lblReligion;
-        document.getElementById('relProt').innerText = t.optProt;
-        document.getElementById('relOrth').innerText = t.optOrth;
-        document.getElementById('relMus').innerText = t.optMus;
-        document.getElementById('lblHeight').innerText = t.lblHeight;
-        document.getElementById('lblPhone').innerText = t.lblPhone;
-        document.getElementById('lblBody').innerText = t.lblBody;
-        document.getElementById('bodyFurdaa').innerText = t.bodyFurdaa;
-        document.getElementById('bodyMid').innerText = t.bodyMid;
-        document.getElementById('bodyShort').innerText = t.bodyShort;
-        document.getElementById('bodySlim').innerText = t.bodySlim;
-        document.getElementById('lblJob').innerText = t.lblJob;
-        document.getElementById('jobGov').innerText = t.jobGov;
-        document.getElementById('jobPriv').innerText = t.jobPriv;
-        document.getElementById('jobBiz').innerText = t.jobBiz;
-        document.getElementById('lblCity').innerText = t.lblCity;
-        document.getElementById('uCity').placeholder = t.phCity;
-        document.getElementById('lblPhotoFull1').innerText = t.lblPhotoFull1;
-        document.getElementById('lblPhotoFull2').innerText = t.lblPhotoFull2;
-        document.getElementById('lblBio').innerText = t.lblBio;
-        document.getElementById('btnSaveUser').innerText = t.btnSaveUser;
-
-        document.getElementById('freePlanTitle').innerText = t.freePlanTitle;
-        document.getElementById('freeL1').innerText = t.freeL1;
-        document.getElementById('freeL2').innerText = t.freeL2;
-        document.getElementById('freeL3').innerText = t.freeL3;
-        document.getElementById('freePlanBtn').innerText = t.freePlanBtn;
-        document.getElementById('vipPlanTitle').innerText = t.vipPlanTitle;
-        document.getElementById('vipL1').innerText = t.vipL1;
-        document.getElementById('vipL2').innerText = t.vipL2;
-        document.getElementById('vipL3').innerText = t.vipL3;
-        document.getElementById('vipPlanBtn').innerText = t.vipPlanBtn;
-        document.getElementById('payBoxTitle').innerText = t.payBoxTitle;
-        document.getElementById('payBoxDesc').innerHTML = t.payBoxDesc;
-        document.getElementById('tgBtn').innerText = t.tgBtn;
-
-        document.getElementById('feedTitle').innerText = t.feedTitle;
-        document.getElementById('lblFeedName').innerText = t.lblFeedName;
-        document.getElementById('fName').placeholder = t.phFeedName;
-        document.getElementById('lblFeedMsg').innerText = t.lblFeedMsg;
-        document.getElementById('fMsg').placeholder = t.phFeedMsg;
-        document.getElementById('btnSendFeed').innerText = t.btnSendFeed;
-
-        document.getElementById('safetyTitle').innerText = t.safetyTitle;
-        document.getElementById('safeL1').innerText = t.safeL1;
-        document.getElementById('safeL2').innerText = t.safeL2;
-        document.getElementById('safeL3').innerText = t.safeL3;
-
-        document.getElementById('admLoginTitle').innerText = t.admLoginTitle;
-        document.getElementById('admPassLbl').innerText = t.admPassLbl;
-        document.getElementById('admLoginBtn').innerText = t.admLoginBtn;
-        document.getElementById('admDashTitle').innerText = t.admDashTitle;
-        document.getElementById('admMatchTitle').innerText = t.admMatchTitle;
-        document.getElementById('admMatchSub').innerText = t.admMatchSub;
-        document.getElementById('admUserALbl').innerText = t.admUserALbl;
-        document.getElementById('admUserBLbl').innerText = t.admUserBLbl;
-        document.getElementById('admChkALbl').innerText = t.admChkALbl;
-        document.getElementById('admChkBLbl').innerText = t.admChkBLbl;
-        document.getElementById('admCountLbl').innerText = t.admCountLbl;
-        document.getElementById('admLogoutBtn').innerText = t.admLogoutBtn;
-        checkMutualMatch();
-
-        document.getElementById('btnOm').classList.toggle('active', lang === 'om');
-        document.getElementById('btnAm').classList.toggle('active', lang === 'am');
-        document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-
-        renderProfiles();
-        if (document.getElementById('adminDashboard').style.display === 'block') renderAdminList();
+    function tapLike(e, id) {
+      const v = videos.find(x => x.id === id);
+      if (!v.liked) toggleLike(id);
+      const heart = document.createElement('div');
+      heart.className = 'tap-heart';
+      heart.innerText = '❤️';
+      heart.style.left = (e.clientX - 42) + 'px';
+      heart.style.top = (e.clientY - 42) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 750);
     }
 
-    function showTab(tabId, btn) {
-        document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active-tab'));
-        if(btn) btn.classList.add('active-tab');
+    function toggleFollow(id) {
+      const v = videos.find(x => x.id === id);
+      v.followState = (v.followState + 1) % 3;
+      renderFeed();
     }
 
-    function renderProfiles() {
-        const g = document.getElementById('filterGender').value;
-        const r = document.getElementById('filterReligion').value;
-        const c = document.getElementById('filterCity').value.toLowerCase();
-        const container = document.getElementById('profilesContainer');
-        container.innerHTML = '';
-
-        const filtered = profiles.filter(p => {
-            const cityText = getText(p.city).toLowerCase();
-            return (g === 'all' || p.gender === g) &&
-                   (r === 'all' || p.religion === r) &&
-                   cityText.includes(c);
-        });
-
-        filtered.forEach(p => {
-            const nameText = getText(p.name);
-            const cityText = getText(p.city);
-            const bioText = getText(p.bio);
-            const genderText = (labelsMap.gender[currentLang][p.gender]) || p.gender;
-            const relText = (labelsMap.religion[currentLang][p.religion]) || p.religion || '';
-            const bodyText = (labelsMap.body[currentLang][p.body]) || p.body || '';
-            const jobText = (labelsMap.job[currentLang][p.job]) || getText(p.job);
-
-            container.innerHTML += `
-                <div class="profile-card">
-                    <h3>${nameText}, ${p.age}</h3>
-                    <div class="profile-meta">📍 ${cityText} | 📏 ${p.height || '-'}m</div>
-                    <div class="tags-row">
-                        <span class="badge">${genderText}</span>
-                        ${relText ? `<span class="badge badge-gold">🕊️ ${relText}</span>` : ''}
-                        ${bodyText ? `<span class="badge">${bodyText}</span>` : ''}
-                        ${jobText ? `<span class="badge">💼 ${jobText}</span>` : ''}
-                    </div>
-                    <div class="photo-lock">
-                        <div class="photo-box">${texts[currentLang].photoFull1Lock.replace('\n', '<br>')}</div>
-                        <div class="photo-box">${texts[currentLang].photoFull2Lock.replace('\n', '<br>')}</div>
-                    </div>
-                    <p style="font-size:0.9rem; margin-bottom:10px;">${bioText}</p>
-                    <button class="btn-primary" style="padding:9px; font-size:0.84rem;" onclick="connectVIP('${nameText}')">${texts[currentLang].connectBtn}</button>
-                </div>`;
-        });
+    function shareVideo(id) {
+      const link = window.location.href.split('#')[0] + '#video=' + id;
+      if (navigator.share) {
+        navigator.share({ title: 'M-Chat Video', url: link });
+      } else {
+        navigator.clipboard?.writeText(link);
+        alert('Linkiin viidiyoo copy ta\'eera: ' + link);
+      }
     }
 
-    function connectVIP(profileName) {
-        alert(texts[currentLang].vipAlert);
-        const msg = encodeURIComponent(`Akkam / ሰላም! Gaa'ilaa / ትዳር irraa: "${profileName}" filadheera. Isheenis / innis yoo na filatan wal-qunnamuun barbaada.`);
-        window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
+    function openComments(id) {
+      activeVideoId = id;
+      const v = videos.find(x => x.id === id);
+      document.getElementById('commentTitle').innerText = `Comments (${v.comments.length})`;
+      const list = document.getElementById('commentList');
+      list.innerHTML = v.comments.map(c => `<div class="card"><b>${c.user}:</b> ${c.text}</div>`).join('');
+      openModal('commentModal');
     }
 
-    function saveUser(e) {
-        e.preventDefault();
-        const uName = document.getElementById('uName').value;
-        const uGender = document.getElementById('uGender').value;
-        const uAge = document.getElementById('uAge').value;
-        const uReligion = document.querySelector('input[name="uReligion"]:checked').value;
-        const uHeight = document.getElementById('uHeight').value;
-        const uPhone = document.getElementById('uPhone').value;
-        const uBody = document.querySelector('input[name="uBody"]:checked').value;
-        const uJob = document.querySelector('input[name="uJob"]:checked').value;
-        const uCity = document.getElementById('uCity').value;
-        const uBio = document.getElementById('uBio').value;
-
-        const newUser = { name: uName, gender: uGender, age: uAge, religion: uReligion, height: uHeight, phone: uPhone, body: uBody, job: uJob, city: uCity, bio: uBio };
-        profiles.unshift(newUser);
-        localStorage.setItem('gaailaaProfiles', JSON.stringify(profiles));
-
-        alert(texts[currentLang].savedMsg);
-        const msg = encodeURIComponent(
-            `❤️ Galmee Haaraa / አዲስ ምዝገባ\nMaqaa: ${uName}\nSaala: ${uGender}\nUmrii: ${uAge}\n` +
-            `Amantii: ${uReligion}\nDheerina: ${uHeight}m\nDhaabbii: ${uBody}\n` +
-            `Hojii: ${uJob}\nMagaalaa/Biyya: ${uCity}\nBilbila: ${uPhone}\nIbsa: ${uBio}\n\n📸 (Suuraa guutuu 2 asirratti ergi)`
-        );
-        window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
-
-        document.getElementById('regForm').reset();
-        document.getElementById('prevFull1').style.display = 'none';
-        document.getElementById('prevFull2').style.display = 'none';
-        renderProfiles();
-        showTab('home', document.getElementById('navHome'));
+    function addComment() {
+      const inp = document.getElementById('commentInput');
+      if (!inp.value.trim()) return;
+      const v = videos.find(x => x.id === activeVideoId);
+      v.comments.push({ user: "@ati", text: inp.value.trim() });
+      inp.value = '';
+      openComments(activeVideoId);
+      renderFeed();
     }
 
-    function sendFeedback(e) {
-        e.preventDefault();
-        const name = document.getElementById('fName').value || "Anonymous";
-        const msgText = document.getElementById('fMsg').value;
-        const msg = encodeURIComponent(`💬 Yaada / Feedback (Gaa'ilaa / ትዳር)\nMaqaa: ${name}\nYaada: ${msgText}`);
-        window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
-        document.getElementById('fName').value = '';
-        document.getElementById('fMsg').value = '';
+    function handleUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      videos.unshift({
+        id: Date.now(),
+        user: "@ati_creator",
+        verified: true,
+        caption: "Viidiyoo haaraa ani amma maxxanse! 🔥 #MChat",
+        music: "Original Sound",
+        likes: 1,
+        liked: true,
+        views: 1,
+        followState: 0,
+        comments: [],
+        url: url
+      });
+      renderFeed();
+      document.getElementById('feed').scrollTop = 0;
+      alert('Viidiyoon kee milkaa\'inaan maxxanfameera!');
     }
 
-    function payTelebirr() {
-        const msg = encodeURIComponent(`Akkam / ሰላም! Gaa'ilaa / ትዳር VIP (300 ETB) karaa Telebirr 0988267151 kaffaleera. Kunoo Transaction ID fi suuraa ilaaluun barbaada: `);
-        window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
+    function applyFilter(f) {
+      currentFilter = f;
+      renderFeed();
+      closeAllModals();
     }
 
-    function loginAdmin() {
-        const pass = document.getElementById('adminPass').value;
-        if (pass === ADMIN_PASSWORD) {
-            document.getElementById('adminLoginBox').style.display = 'none';
-            document.getElementById('adminDashboard').style.display = 'block';
-            renderAdminList();
-        } else {
-            alert("Password dogoggora dha! / Wrong password!");
-        }
+    function translateStatic(elId, lang) {
+      const el = document.getElementById(elId);
+      if (lang === 'om') el.innerText = 'Akkam jirta obboleessa koo? Baga gara M-Chat dhufte!';
+      if (lang === 'am') el.innerText = 'እንደምን አለህ ወንድሜ? ወደ M-Chat እንኳን በደህና መጣህ!';
+      if (lang === 'en') el.innerText = 'How are you my brother? Welcome to M-Chat!';
     }
 
-    function logoutAdmin() {
-        document.getElementById('adminLoginBox').style.display = 'block';
-        document.getElementById('adminDashboard').style.display = 'none';
-        document.getElementById('adminPass').value = '';
+    function sendChat() {
+      const inp = document.getElementById('chatInput');
+      if (!inp.value.trim()) return;
+      const id = 'm' + Date.now();
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<p id="${id}"><b>@ati:</b> ${inp.value.trim()}</p>`;
+      document.getElementById('chatList').appendChild(div);
+      inp.value = '';
     }
 
-    function checkMutualMatch() {
-        const a = document.getElementById('chkA').checked;
-        const b = document.getElementById('chkB').checked;
-        const btn = document.getElementById('btnMutualMatch');
-        if (a && b) {
-            btn.disabled = false;
-            btn.innerText = texts[currentLang].admMatchReady;
-        } else {
-            btn.disabled = true;
-            btn.innerText = texts[currentLang].admMatchLocked;
-        }
+    async function startLive() {
+      openModal('liveModal');
+      try {
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('livePreview').srcObject = liveStream;
+        document.getElementById('liveStatus').innerText = '🔴 LIVE amma jalqabameera!';
+      } catch (err) {
+        document.getElementById('liveStatus').innerText = 'Kaameeraan hin banamne (Permission kenni).';
+      }
     }
 
-    function executeMutualMatch() {
-        const idxA = document.getElementById('matchUserA').value;
-        const idxB = document.getElementById('matchUserB').value;
-        if (idxA === idxB) {
-            alert("Maaloo namoota adda addaa lama filadhu!");
-            return;
-        }
-        const uA = profiles[idxA];
-        const uB = profiles[idxB];
-        const msg = encodeURIComponent(
-            `🎉 Baga Gammaddan / እንኳን ደስ አላችሁ! (Mutual Match)\n\n` +
-            `Isheenis innis wal filataniittu:\n` +
-            `1️⃣ ${getText(uA.name)} (${getText(uA.city)}) — 📞 ${uA.phone || 'Hin galmoofne'}\n` +
-            `2️⃣ ${getText(uB.name)} (${getText(uB.city)}) — 📞 ${uB.phone || 'Hin galmoofne'}\n\n` +
-            `Amma kabajaa fi safuu eeguun wal-qunnamuu dandeessu!`
-        );
-        window.open(`https://t.me/+${ADMIN_TG}?text=${msg}`, '_blank');
+    function stopLive() {
+      if (liveStream) liveStream.getTracks().forEach(t => t.stop());
+      closeAllModals();
     }
 
-    function renderAdminList() {
-        document.getElementById('adminCount').innerText = profiles.length;
-        const list = document.getElementById('adminList');
-        const selA = document.getElementById('matchUserA');
-        const selB = document.getElementById('matchUserB');
-        list.innerHTML = '';
-        selA.innerHTML = '';
-        selB.innerHTML = '';
-
-        profiles.forEach((p, idx) => {
-            const nameText = getText(p.name);
-            const cityText = getText(p.city);
-            const genderText = (labelsMap.gender[currentLang][p.gender]) || p.gender;
-            const phoneDisplay = p.phone ? `📞 ${p.phone}` : '📞 Hin galmoofne';
-            list.innerHTML += `
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 6px; border-bottom:1px solid #eee;">
-                    <div>
-                        <strong>${nameText}</strong> (${p.age}, ${cityText}, ${p.religion || '-'}, ${p.height || '-'}m)<br>
-                        <small style="color:var(--primary); font-weight:700;">${phoneDisplay}</small>
-                    </div>
-                    <button class="btn-danger" onclick="deleteProfile(${idx})">${texts[currentLang].admDeleteBtn}</button>
-                </div>`;
-            const opt = `<option value="${idx}">${nameText} (${genderText})</option>`;
-            selA.innerHTML += opt;
-            selB.innerHTML += opt;
-        });
-        if (profiles.length > 1) selB.selectedIndex = 1;
+    function renderAdmin() {
+      const body = document.getElementById('adminBody');
+      const totalLikes = videos.reduce((s, v) => s + v.likes, 0);
+      body.innerHTML = `
+        <div class="card">
+          <b>📊 Stats Waliigalaa:</b><br>
+          Viidiyoo: ${videos.length} | Likes: ${totalLikes}
+        </div>
+        ${videos.map(v => `
+          <div class="card">
+            <b>${v.user}</b> (${v.views} views)<br>
+            <small>${v.caption}</small><br>
+            <button class="admin-btn" onclick="deleteVideo(${v.id})">Delete Video</button>
+            <button class="admin-btn" style="background:#111" onclick="toggleVerify(${v.id})">${v.verified ? 'Unverify' : 'Verify ✓'}</button>
+          </div>
+        `).join('')}
+      `;
     }
 
-    function deleteProfile(idx) {
-        profiles.splice(idx, 1);
-        localStorage.setItem('gaailaaProfiles', JSON.stringify(profiles));
-        renderAdminList();
-        renderProfiles();
+    function deleteVideo(id) {
+      videos = videos.filter(v => v.id !== id);
+      renderFeed();
+      renderAdmin();
     }
 
-    renderProfiles();
-</script>
+    function toggleVerify(id) {
+      const v = videos.find(x => x.id === id);
+      v.verified = !v.verified;
+      renderFeed();
+      renderAdmin();
+    }
 
+    function switchTab(el) {
+      document.querySelectorAll('.tabs span').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function openModal(id) {
+      closeAllModals();
+      if (id === 'adminModal') renderAdmin();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
+    }
+
+    renderFeed();
+  </script>
 </body>
 </html>
 
